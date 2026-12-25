@@ -64,6 +64,29 @@ link cs3 cs5 up
 
 "Show backup path" on the Topology page draws it, and the Adaptive polling page shows its state.
 
+## Live test results
+
+One sensor was set to critical while other traffic filled about half of the main link. Its readings were
+recorded at the sensor and again at the HEAD. "Old" is the earlier priority of 120, below that of sensors
+in trouble; "new" is 220.
+
+| | 100 sensors, old | 100 sensors, new | 10 sensors, new |
+| --- | --- | --- | --- |
+| Sensors listed for the backup path | 100 | 100 | 2 |
+| Critical sensor, main link (packets in 5 s) | 400 | **0** | **0** |
+| Critical sensor, backup path (packets in 5 s) | 0 | **364** | **376** |
+| Readings lost (about 5.5 s) | 0 of 438 | 0 of 424 | 0 of 422 |
+| Slowest reading | 82 ms | **0.6 ms** | **0.9 ms** |
+
+- The gain is a shorter delay. No reading was lost with the old priority either.
+- After the overload, the 100-sensor network went back to the main link by itself.
+- With 50 sensors, the main link was cut instead: all 50 kept reporting, during the failure and after
+  the repair.
+
+These are single runs on one virtual machine, so the delays are a rough guide. The "100 sensors, new" run
+used the shipped settings. The other two switched to the backup path at 20 % load instead of 45 %, because
+the test machine could not always hold a higher load.
+
 ## Files
 
 | File | Task |
