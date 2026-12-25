@@ -66,9 +66,22 @@ link cs3 cs5 up
 
 ## Live test results
 
-One sensor was set to critical while other traffic filled part of the main link: 40 to 55 %, except in the
-new run with 10 sensors, where it was 30 to 34 %. Its readings were recorded at the sensor and again at
-the HEAD. "Old" is the earlier priority of 120, below that of sensors in trouble; "new" is 220.
+One sensor was set to critical while other traffic filled part of the main link. Its readings were recorded
+at the sensor and again at the HEAD. "Old" is the earlier priority of 120, below that of sensors in trouble;
+"new" is 220.
+
+**10 sensors**, each priority twice, in turn:
+
+| | Old, run 1 | New, run 1 | Old, run 2 | New, run 2 |
+| --- | --- | --- | --- | --- |
+| Main link load, measured at the switch | 35 % | 42 % | 38 % | 37 % |
+| Path of the critical sensor | main | **backup** | main | **backup** |
+| Typical delay (median) | 59 ms | **0.03 ms** | 52 ms | **0.03 ms** |
+| Slowest reading | 119 ms | **4.4 ms** | 168 ms | **7.4 ms** |
+| Readings later than 5 ms | 529 of 529 | 0 of 566 | 560 of 560 | 2 of 371 |
+| Readings lost | 0 | 0 | 0 | 0 |
+
+**50 and 100 sensors**, one run each, at 40 to 55 % load as shown on the dashboard:
 
 | Network | Priority | Main link, packets in 5 s | Backup path, packets in 5 s | Readings lost | Slowest reading |
 | --- | --- | --- | --- | --- | --- |
@@ -76,21 +89,17 @@ the HEAD. "Old" is the earlier priority of 120, below that of sensors in trouble
 | 100 sensors | new | **0** | **364** | 0 of 424 | **0.6 ms** |
 | 50 sensors | old | 398 | 0 | 0 of 442 | 87 ms |
 | 50 sensors | new | **0** | **348** | 0 of 423 | **2 ms** |
-| 10 sensors | old | 389 | 0 | 0 of 425 | 73 ms |
-| 10 sensors | new | **0** | **376** | 0 of 422 | **0.9 ms** |
 
-*Packets and readings of the critical sensor. Lost and slowest readings were measured over about 5.5 s.*
+*Packets and readings of the critical sensor.*
 
 - The gain is a shorter delay. No reading was lost with the old priority either.
-- With 10 sensors, the main link was busier in the old run (43 to 45 %), which may explain part of that
-  difference in delay. It does not affect which path the packets took.
 - After the overload, the networks with 50 and 100 sensors went back to the main link by themselves.
 - With 50 sensors, the main link was also cut: all 50 kept reporting, during the failure and after the
   repair.
 
-These are single runs on one virtual machine, so the delays are a rough guide. The "new" runs with 50 and
-100 sensors used the shipped settings. The others switched to the backup path at 20 % load instead of
-45 %, because the test machine could not always hold a higher load.
+All runs were made on one virtual machine, so the delays are a rough guide. The "new" runs with 50 and 100
+sensors used the shipped settings. The others switched to the backup path at 20 % load instead of 45 %,
+because the test machine could not always hold a higher load.
 
 ## Files
 
