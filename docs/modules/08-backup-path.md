@@ -66,9 +66,9 @@ link cs3 cs5 up
 
 ## Live test results
 
-One sensor was set to critical while other traffic filled about half of the main link. Its readings were
-recorded at the sensor and again at the HEAD. "Old" is the earlier priority of 120, below that of sensors
-in trouble; "new" is 220.
+One sensor was set to critical while other traffic filled part of the main link: about half with 100
+sensors, about a third with 10. Its readings were recorded at the sensor and again at the HEAD. "Old" is
+the earlier priority of 120, below that of sensors in trouble; "new" is 220.
 
 | | 100 sensors, old | 100 sensors, new | 10 sensors, new |
 | --- | --- | --- | --- |
