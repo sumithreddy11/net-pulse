@@ -54,6 +54,9 @@ class ShippedConfigurationTest(RuntimeTest):
                 config = self.load(name, "backup_path")
                 self.assertEqual(config["head_mac"], network.head_mac)
                 self.assertTrue(config["sensors"])
+                classes = self.load(name, "sensors")["classes"].values()
+                highest = 200 + max(sensor_class["priority"] for sensor_class in classes)
+                self.assertGreater(config["priority"], highest)  # also for sensors in trouble
                 switches = set(network.dpids.values())
                 for sensor in config["sensors"]:
                     self.assertLessEqual({hop["switch"] for hop in sensor["hops"]}, switches)

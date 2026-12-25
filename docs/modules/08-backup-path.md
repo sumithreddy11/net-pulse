@@ -39,7 +39,8 @@ switches, and all sensors use it.*
    itself, without waiting for the next round.
 2. On activation, the controller installs one rule per sensor on every switch of the backup path. The
    rules match only sensor readings (UDP port 5002).
-3. Their priority is 120, above the normal rules (101 to 107), so they win.
+3. Their priority is 220. That is above the normal rules (101 to 107) and above those of sensors in
+   trouble (201 to 207), so every listed sensor moves.
 4. While active, the rules are renewed every 20 seconds. Each expires after 60 seconds, so they vanish
    by themselves if the controller stops.
 5. Once the main link has been fine for long enough, the rules are deleted and the normal ones apply
@@ -47,8 +48,8 @@ switches, and all sensors use it.*
 
 ## Good to know
 
-- Sensors that were raised to priority 201 to 207 are above the backup rules. On a full link they stay
-  on the main path and rely on their queue. If the link has failed, normal routing leads them around it.
+- The backup rules use the queue for critical traffic.
+- Changing a sensor's priority replaces only its normal rule. Its backup rule stays in place.
 - The settings are read again while running. `"enabled": false` in `backup_path.json` switches the
   backup path off.
 

@@ -132,6 +132,19 @@ class BackupRoutingTest(ControllerTest):
         self.app._invalidate_forwarding_flows("test")
         self.assertGreater(len(self.rules()), before)
 
+    def test_raising_a_priority_leaves_the_backup_rules_in_place(self):
+        self.port_status(self.primary["switch"], self.port, down=True)
+        self.app.mac_locations[HEAD_MAC] = (5, 9)
+        self.switches[3].sent.clear()
+        self.app._update_sensor_flow_priority(
+            self.switches[3], KEY[2], HEAD_MAC, 3, "10.0.0.1", 7, 500.0, True
+        )
+        raised = self.switches[3].rules()[-1]
+        self.assertLess(raised.priority, self.rules()[0].priority)
+        (deletion,) = self.switches[3].deletions()
+        self.assertEqual(raised.cookie & deletion.cookie_mask, deletion.cookie)
+        self.assertNotEqual(backup_path.COOKIE & deletion.cookie_mask, deletion.cookie)
+
     def test_error_does_not_stop_the_controller(self):
         with patch.object(self.app._backup, "update", side_effect=RuntimeError("broken")):
             self.app._backup_path_tick()

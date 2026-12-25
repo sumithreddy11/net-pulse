@@ -7,6 +7,8 @@ from ryu.controller.handler import DEAD_DISPATCHER, MAIN_DISPATCHER, set_ev_cls
 from ryu.lib import hub
 from ryu.topology import event as topology_event
 
+from netpulse.controller.forwarding import ONLY_SENSOR_RULES
+
 
 def compute_blocked_flood_ports(links, unavailable_ports):
     """Switch ports that must not take part in flooding.
@@ -479,6 +481,7 @@ class TopologyEvents:
                 self._send_flowmod(
                     datapath,
                     parser.OFPFlowMod(
+                        **ONLY_SENSOR_RULES,
                         datapath=datapath,
                         command=ofproto.OFPFC_DELETE,
                         out_port=ofproto.OFPP_ANY,

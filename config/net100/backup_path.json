@@ -9,7 +9,7 @@
   "flow_hard_timeout_s": 60,
   "refresh_s": 20.0,
   "cookie": 47296,
-  "priority": 120,
+  "priority": 220,
   "enabled": true,
   "primary": {
     "switch": 1001,

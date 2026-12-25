@@ -18,7 +18,7 @@
   "head_mac": "00:00:00:00:00:0b",
   "telemetry_udp_port": 5002,
   "cookie": 47296,
-  "priority": 120,
+  "priority": 220,
   "sensors": [
     {
       "sensor": "SENSOR-001",

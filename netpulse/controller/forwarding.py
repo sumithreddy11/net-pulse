@@ -9,6 +9,8 @@ from netpulse.controller.packet_in_guard import TELEMETRY_UDP_PORT, PacketInGuar
 
 QUEUES = {"CRITICAL": 0, "HIGH": 1, "STANDARD": 2, "ROUTINE": 3}
 SENSOR_COOKIE = 0xC250  # upper half of every sensor rule's cookie
+# Limits a deletion to these rules, so that it leaves the backup path alone.
+ONLY_SENSOR_RULES = {"cookie": SENSOR_COOKIE << 32, "cookie_mask": 0xFFFFFFFF << 32}
 
 
 class Forwarding:
@@ -430,6 +432,7 @@ class Forwarding:
             return
 
         delete_mod = parser.OFPFlowMod(
+            **ONLY_SENSOR_RULES,
             datapath=datapath,
             command=ofproto.OFPFC_DELETE,
             out_port=ofproto.OFPP_ANY,
