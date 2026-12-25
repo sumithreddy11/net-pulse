@@ -14,7 +14,7 @@ outdated values as stale or offline.
 ## Flow: one refresh
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph R["Written by the other programs"]
         T[("telemetry.db<br>controller")]
         H[("traffic_head.db<br>HEAD")]
@@ -50,7 +50,7 @@ flowchart LR
 ## From a fault to advice
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Abnormal reading"] --> B["Cause stored by the HEAD"]
     B --> C{"Known problem of<br>this sensor type?"}
     C -- yes --> D["Advice from the sensor catalog"]

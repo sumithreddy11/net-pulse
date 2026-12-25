@@ -4,7 +4,7 @@ One page per module. Every page explains the idea behind the module, shows its f
 numbers it uses and names the files to read.
 
 ```mermaid
-flowchart LR
+flowchart TB
     N["1 Network"] --> S["2 Sensors"] --> H["3 HEAD"] --> Z["4 Hazard zones"]
     H --> A["5 Adaptive sampling"]
     H --> P["9 Prediction"]

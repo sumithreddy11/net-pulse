@@ -33,37 +33,10 @@ a backup path.
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    SENS["<b>Sensors</b><br>10, 50 or 100, simulated"]
-    SW["<b>Switches</b> (Open vSwitch)<br>4 queues per port, 2 paths"]
-    HEAD["<b>HEAD</b><br>checks readings, finds faults,<br>evaluates hazard zones"]
-    PRED["<b>Prediction worker</b><br>risk, time to critical"]
-    CTRL["<b>Controller</b> (Ryu)<br>routing, polling, backup path"]
-    DASH["<b>Dashboard</b><br>live state, incidents, 3D topology"]
+![Architecture: sensors send readings through the switches to the HEAD, which commands the controller and the sensors; the dashboard shows everything](docs/images/architecture.svg)
 
-    SENS -- "1 readings" --> SW
-    SW -- "2 delivered by UDP" --> HEAD
-    HEAD -- "3 watch closer,<br>prioritise" --> CTRL
-    HEAD <-- "state, advice" --> PRED
-    CTRL -. "4 rules and queues" .-> SW
-    HEAD -. "5 sample faster" .-> SENS
-    HEAD --> DASH
-    CTRL --> DASH
-    PRED --> DASH
-
-    classDef measure fill:#0f766e,stroke:#0f766e,color:#ffffff
-    classDef transport fill:#1d4ed8,stroke:#1d4ed8,color:#ffffff
-    classDef decide fill:#b45309,stroke:#b45309,color:#ffffff
-    classDef see fill:#6d28d9,stroke:#6d28d9,color:#ffffff
-    class SENS measure
-    class SW transport
-    class HEAD,PRED,CTRL decide
-    class DASH see
-```
-
-Green measures, blue transports, orange decides and purple shows. Steps 1 to 5 form a closed loop: the
-network measures, decides, changes its own behaviour (dashed arrows) and measures again. Every program runs on its own, so if one stops, the others continue.
+Steps 1 to 5 form a closed loop: the network measures, decides, changes its own behaviour and measures
+again. Every program runs on its own, so if one stops, the others continue.
 More in [docs/architecture.md](docs/architecture.md).
 
 ## How it works
@@ -71,7 +44,7 @@ More in [docs/architecture.md](docs/architecture.md).
 ### 1. From a reading to a decision
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Sensor sends<br>a reading"] --> B{"Genuine?"}
     B -- no --> X["Reject and log"]
     B -- yes --> C{"Plausible?"}
@@ -85,7 +58,7 @@ flowchart LR
 ### 2. From a decision to a reaction
 
 ```mermaid
-flowchart LR
+flowchart TB
     W["WATCH<br>a warning"] --> W1["Poll every 3 s"]
     A["ALERT<br>1 critical sensor"] --> A1["Poll every second"] --> A2["Priority for<br>the zone"]
     C["CRITICAL<br>2 or more agree"] --> A1
@@ -96,7 +69,7 @@ flowchart LR
 ### 3. When a link fails
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Switch reports<br>a broken link"] --> B["Delete the rules<br>that used it"] --> C["Backup path<br>carries readings"] --> D["Link repaired<br>and stable"] --> E["Back to the<br>main path"]
 ```
 

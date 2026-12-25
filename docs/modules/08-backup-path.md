@@ -23,7 +23,7 @@ stateDiagram-v2
 ```
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["Sensors 1 and 2"] --> S3["s3"]
     S3 == "main path" ==> S5["s5"]
     S3 -. "backup" .-> S1["s1"] -. "backup" .-> S2["s2"] -. "backup" .-> S5

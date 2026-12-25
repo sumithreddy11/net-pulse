@@ -9,7 +9,7 @@ no program ever reads half a file. Status and command files carry a time and are
 too old. A program that stops can therefore not leave the others acting on outdated information.
 
 ```mermaid
-flowchart LR
+flowchart TB
     SENS["Sensors"] -- "readings" --> SW["Switches"]
     SW -- "UDP 5002" --> HEAD["HEAD"]
     SW <-- "OpenFlow 1.3" --> CTRL["Controller"]
@@ -114,7 +114,7 @@ sequenceDiagram
 | `database.py` | stores events in batches, outside the event loop |
 
 ```mermaid
-flowchart LR
+flowchart TB
     SW["Switches"] -- "packet without a rule" --> G["packet_in_guard"] --> F["forwarding"]
     SW -- "port and link changes" --> T["topology_events"]
     SW -- "counters" --> R["stats_replies"] --> ST["traffic_stats<br>sensor_rates"]
