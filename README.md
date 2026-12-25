@@ -46,12 +46,12 @@ More in [docs/architecture.md](docs/architecture.md).
 ```mermaid
 flowchart TB
     A["Sensor sends<br>a reading"] --> B{"Genuine?"}
-    B -- no --> X["Reject and log"]
     B -- yes --> C{"Plausible?"}
-    C -- no --> F["Sensor fault<br>repair the probe"]
+    B -- no --> X["Reject and log"]
     C -- yes --> D{"Within<br>limits?"}
-    D -- yes --> N["Normal"]
+    C -- no --> F["Sensor fault<br>repair the probe"]
     D -- no --> W["Warning or<br>critical"]
+    D -- yes --> N["Normal"]
     W --> Z["Hazard zone:<br>do others agree?"]
 ```
 
