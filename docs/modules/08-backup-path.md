@@ -70,7 +70,9 @@ One sensor was set to critical while other traffic filled part of the main link.
 at the sensor and again at the HEAD. "Old" is the earlier priority of 120, below that of sensors in trouble;
 "new" is 220.
 
-**10 sensors**, each priority twice, in turn:
+Each priority was tested twice, in turn.
+
+**10 sensors**
 
 | | Old, run 1 | New, run 1 | Old, run 2 | New, run 2 |
 | --- | --- | --- | --- | --- |
@@ -81,25 +83,38 @@ at the sensor and again at the HEAD. "Old" is the earlier priority of 120, below
 | Readings later than 5 ms | 529 of 529 | 0 of 566 | 560 of 560 | 2 of 371 |
 | Readings lost | 0 | 0 | 0 | 0 |
 
-**50 and 100 sensors**, one run each, at 40 to 55 % load as shown on the dashboard:
+**50 sensors**
 
-| Network | Priority | Main link, packets in 5 s | Backup path, packets in 5 s | Readings lost | Slowest reading |
-| --- | --- | --- | --- | --- | --- |
-| 100 sensors | old | 400 | 0 | 0 of 438 | 82 ms |
-| 100 sensors | new | **0** | **364** | 0 of 424 | **0.6 ms** |
-| 50 sensors | old | 398 | 0 | 0 of 442 | 87 ms |
-| 50 sensors | new | **0** | **348** | 0 of 423 | **2 ms** |
+| | Old, run 1 | New, run 1 | Old, run 2 | New, run 2 |
+| --- | --- | --- | --- | --- |
+| Main link load, measured at the switch | 34 % | 31 % | 30 % | 31 % |
+| Path of the critical sensor | main | **backup** | main | **backup** |
+| Typical delay (median) | 61 ms | **0.02 ms** | 58 ms | **0.03 ms** |
+| Slowest reading | 184 ms | **2.3 ms** | 130 ms | **3.2 ms** |
+| Readings later than 5 ms | 533 of 533 | 0 of 329 | 478 of 496 | 0 of 557 |
+| Readings lost | 0 | 0 | 0 | 0 |
 
-*Packets and readings of the critical sensor.*
+**100 sensors**
+
+| | Old, run 1 | New, run 1 | Old, run 2 | New, run 2 |
+| --- | --- | --- | --- | --- |
+| Main link load, measured at the switch | 35 % | 31 % | 30 % | 28 % |
+| Path of the critical sensor | main | **backup** | main | **backup** |
+| Typical delay (median) | 56 ms | **0.03 ms** | 59 ms | **0.03 ms** |
+| Slowest reading | 150 ms | **5.1 ms** | 159 ms | **9.8 ms** |
+| Readings later than 5 ms | 514 of 515 | 1 of 556 | 478 of 484 | 1 of 450 |
+| Readings lost | 0 | 0 | 0 | 0 |
 
 - The gain is a shorter delay. No reading was lost with the old priority either.
-- After the overload, the networks with 50 and 100 sensors went back to the main link by themselves.
+- These runs switched to the backup path at 20 % load instead of 45 %, because the test machine could not
+  always hold a higher load.
+- With the shipped settings, one earlier run each with 50 and 100 sensors also moved the critical sensor to
+  the backup path and lost no reading. After the overload, both networks went back to the main link by
+  themselves.
 - With 50 sensors, the main link was also cut: all 50 kept reporting, during the failure and after the
   repair.
 
-All runs were made on one virtual machine, so the delays are a rough guide. The "new" runs with 50 and 100
-sensors used the shipped settings. The others switched to the backup path at 20 % load instead of 45 %,
-because the test machine could not always hold a higher load.
+All runs were made on one virtual machine, so the delays are a rough guide.
 
 ## Files
 
