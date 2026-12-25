@@ -132,9 +132,7 @@ can be deleted when nothing is running.
 
 ## Limits
 
-- All readings are simulated, and everything runs on one computer. Nothing here has been tested with
-  real sensors or switches, and it is not a safety system.
-- The prediction models are trained on synthetic data. Their percentages are not calibrated.
+- All readings are simulated, and everything runs on one computer. 
 - The dashboard has no login and only listens on `127.0.0.1`. The Topology Extender runs commands as
   root, so do not make the dashboard reachable from other machines.
 - Sensor messages are identified by address and are not encrypted or signed.
