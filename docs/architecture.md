@@ -1,9 +1,34 @@
 # Architecture
 
+This page shows how the programs work together. For the theory behind a single part, see
+[How each module works](modules/README.md).
+
 NET PULSE consists of independent programs. They exchange readings over UDP, OpenFlow messages with
-the switches, and small JSON files in `runtime/<network>/`. Every JSON file is replaced in one step,
-carries a timestamp and is ignored once it is too old. A program that stops can therefore never leave
-the others acting on outdated information.
+the switches, and small JSON files in `runtime/<network>/`. Every JSON file is replaced in one step, so
+no program ever reads half a file. Status and command files carry a time and are ignored once they are
+too old. A program that stops can therefore not leave the others acting on outdated information.
+
+```mermaid
+flowchart LR
+    SENS["Sensors"] -- "readings" --> SW["Switches"]
+    SW -- "UDP 5002" --> HEAD["HEAD"]
+    SW <-- "OpenFlow 1.3" --> CTRL["Controller"]
+    HEAD <-- "commands,<br>confirmations" --> CTRL
+    HEAD <-- "state,<br>predictions" --> PRED["Prediction worker"]
+    HEAD --> DB1[("traffic_head.db<br>decisions.db")]
+    CTRL --> DB2[("telemetry.db")]
+    DB1 -- "read-only" --> DASH["Dashboard"]
+    DB2 -- "read-only" --> DASH
+
+    classDef program fill:#1d4ed8,stroke:#1d4ed8,color:#ffffff
+    classDef data fill:#475569,stroke:#475569,color:#ffffff
+    class HEAD,CTRL,PRED,DASH,SENS,SW program
+    class DB1,DB2 data
+```
+
+The HEAD also sends sampling commands to the sensors. The table lists the files behind each arrow.
+
+## Programs
 
 | Program | Task | Writes |
 | --- | --- | --- |
@@ -27,6 +52,28 @@ The switches form a loop, which is what makes a backup path possible. Broadcasts
 forever, so the controller limits them to a spanning tree. Normal traffic uses every link.
 
 ## From a reading to a reaction
+
+```mermaid
+sequenceDiagram
+    participant S as Sensor
+    participant H as HEAD
+    participant P as Prediction
+    participant C as Controller
+    participant W as Switches
+    loop twice a second
+        S->>H: reading
+        H->>H: identity, limits, plausibility, history
+    end
+    loop every second
+        H->>P: state of all sensors
+        P->>H: risk (advice only)
+        H->>H: evaluate hazard zones
+        H->>C: command, valid for 10 s
+    end
+    C->>W: poll counters, change priorities
+    C->>H: confirmation
+    H->>S: sample faster, valid for 15 s
+```
 
 1. A sensor sends a JSON reading twice a second.
 2. The HEAD checks the sender's address, the sequence number and the clock. It then applies the
@@ -65,6 +112,22 @@ forever, so the controller limits them to a spanning tree. Normal traffic uses e
 | `sensor_identity.py` | which sensor is behind an address |
 | `packet_in_guard.py` | keeps bursts of unknown packets from overloading the controller |
 | `database.py` | stores events in batches, outside the event loop |
+
+```mermaid
+flowchart LR
+    SW["Switches"] -- "packet without a rule" --> G["packet_in_guard"] --> F["forwarding"]
+    SW -- "port and link changes" --> T["topology_events"]
+    SW -- "counters" --> R["stats_replies"] --> ST["traffic_stats<br>sensor_rates"]
+    T --> F
+    T --> B["backup_routing"]
+    ST --> P["polling<br>edf_scheduler"]
+    ST --> B
+    F -- "rules" --> OUT["Switches"]
+    B -- "backup rules" --> OUT
+    P -- "requests" --> OUT
+    F --> DB["database"]
+    ST --> DB
+```
 
 **Polling.** The interval is 5, 3 or 1 second, depending on the load of the watched links. It shortens
 at once and lengthens in steps, with a margin and a waiting time so that it does not flap. Switches

@@ -1,6 +1,6 @@
 """Four bandwidth classes on every switch port, so critical readings survive congestion.
 
-The queue numbers match SLICE_QUEUE_MAP in the controller. All ports share one OVS QoS record;
+The queue numbers match QUEUES in controller/forwarding.py. All ports share one OVS QoS record;
 the kernel still schedules each port on its own.
 """
 

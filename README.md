@@ -1,52 +1,123 @@
 # NET PULSE
 
-A software-defined network that watches its own sensors. NET PULSE simulates an industrial site with
-10, 50 or 100 sensors in [Mininet](https://mininet.org), steers their traffic with an OpenFlow
-controller, and shows what is happening on a live dashboard.
+[![tests](https://github.com/sumithreddy11/net-pulse/actions/workflows/tests.yml/badge.svg)](https://github.com/sumithreddy11/net-pulse/actions/workflows/tests.yml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-When readings look dangerous, the network reacts: it looks at that zone more often, gives its packets
-priority and samples the affected sensors faster. When a link fails or is overloaded, sensor traffic
-moves to a backup path.
+**A software-defined network that watches its own sensors and reacts when something is wrong.**
+
+NET PULSE simulates an industrial site with 10, 50 or 100 sensors in [Mininet](https://mininet.org),
+steers their traffic with an OpenFlow controller, and shows what is happening on a live dashboard. When
+readings look dangerous, the network looks closer: it checks that area more often, gives its packets
+priority and samples the affected sensors faster. When a link fails or is overloaded, readings move to
+a backup path.
 
 ![Dashboard overview](docs/images/overview.png)
 
-## What it does
+**Contents:** [Features](#features) · [Architecture](#architecture) · [How it works](#how-it-works) ·
+[Modules](#modules) · [Setup](#setup) · [Run](#run) · [Tests](#tests) · [Limits](#limits)
 
-- **Judges every reading.** The HEAD service checks who sent it, applies the limits and recognises
-  sensors that are stuck, jumping or flapping.
-- **Tells a hazard from a broken probe.** Sensors are grouped into hazard zones. A zone only becomes
-  critical when several of its sensors agree.
-- **Closes the loop.** A zone in trouble makes the controller poll faster and raise the priority of
-  its sensors. Such a command expires by itself, so the network returns to normal if the HEAD stops.
-- **Keeps sensor data moving.** Four queues separate critical from routine traffic, and a backup path
-  takes over on congestion or link failure.
-- **Predicts.** Two small models estimate whether a sensor will become critical, and when. This is
-  advice only: a prediction never raises or hides an alarm.
-- **Grows while running.** The Topology Extender adds switches and sensors to the live 10-sensor
-  network and places them where traffic is lowest.
+## Features
+
+| | |
+| --- | --- |
+| **Judges every reading** | Checks who sent it, applies the limits, and recognises sensors that are stuck, jumping or flapping |
+| **Tells a hazard from a broken probe** | A hazard zone only becomes critical when several of its sensors agree |
+| **Reacts by itself** | A zone in trouble is watched more closely and its packets get priority. If the HEAD stops, the network returns to normal |
+| **Keeps data moving** | Four queues separate critical from routine traffic, and a backup path takes over when a link is full or fails |
+| **Looks ahead** | Two small models estimate whether a sensor will become critical, and when. They advise and never decide |
+| **Grows while running** | The Topology Extender adds switches and sensors to the live 10-sensor network |
 
 | Hazard zones | Topology |
 | --- | --- |
 | ![Hazard zones](docs/images/zones.png) | ![Topology in 3D](docs/images/topology.png) |
 
-## How it fits together
+## Architecture
+
+```mermaid
+flowchart TB
+    SENS["<b>Sensors</b><br>10, 50 or 100, simulated"]
+    SW["<b>Switches</b> (Open vSwitch)<br>4 queues per port, 2 paths"]
+    HEAD["<b>HEAD</b><br>checks readings, finds faults,<br>evaluates hazard zones"]
+    PRED["<b>Prediction worker</b><br>risk, time to critical"]
+    CTRL["<b>Controller</b> (Ryu)<br>routing, polling, backup path"]
+    DASH["<b>Dashboard</b><br>live state, incidents, 3D topology"]
+
+    SENS -- "1 readings" --> SW
+    SW -- "2 delivered by UDP" --> HEAD
+    HEAD -- "3 watch closer,<br>prioritise" --> CTRL
+    HEAD <-- "state, advice" --> PRED
+    CTRL -. "4 rules and queues" .-> SW
+    HEAD -. "5 sample faster" .-> SENS
+    HEAD --> DASH
+    CTRL --> DASH
+    PRED --> DASH
+
+    classDef measure fill:#0f766e,stroke:#0f766e,color:#ffffff
+    classDef transport fill:#1d4ed8,stroke:#1d4ed8,color:#ffffff
+    classDef decide fill:#b45309,stroke:#b45309,color:#ffffff
+    classDef see fill:#6d28d9,stroke:#6d28d9,color:#ffffff
+    class SENS measure
+    class SW transport
+    class HEAD,PRED,CTRL decide
+    class DASH see
+```
+
+Green measures, blue transports, orange decides and purple shows. Steps 1 to 5 form a closed loop: the
+network measures, decides, changes its own behaviour (dashed arrows) and measures again. Every program runs on its own, so if one stops, the others continue.
+More in [docs/architecture.md](docs/architecture.md).
+
+## How it works
+
+### 1. From a reading to a decision
 
 ```mermaid
 flowchart LR
-    S["Sensors<br>(Mininet hosts)"] -- "UDP readings" --> SW["Open vSwitch"]
-    SW --> H["HEAD"]
-    C["Ryu controller"] -- "rules, queues,<br>backup path" --> SW
-    SW -- "counters, events" --> C
-    H -- "polling and priority<br>commands" --> C
-    H -- "sampling rate" --> S
-    H --> P["Prediction worker"]
-    P --> H
-    C --> D["Dashboard"]
-    H --> D
-    P --> D
+    A["Sensor sends<br>a reading"] --> B{"Genuine?"}
+    B -- no --> X["Reject and log"]
+    B -- yes --> C{"Plausible?"}
+    C -- no --> F["Sensor fault<br>repair the probe"]
+    C -- yes --> D{"Within<br>limits?"}
+    D -- yes --> N["Normal"]
+    D -- no --> W["Warning or<br>critical"]
+    W --> Z["Hazard zone:<br>do others agree?"]
 ```
 
-[docs/architecture.md](docs/architecture.md) explains the parts and the decisions behind them.
+### 2. From a decision to a reaction
+
+```mermaid
+flowchart LR
+    W["WATCH<br>a warning"] --> W1["Poll every 3 s"]
+    A["ALERT<br>1 critical sensor"] --> A1["Poll every second"] --> A2["Priority for<br>the zone"]
+    C["CRITICAL<br>2 or more agree"] --> A1
+    A2 --> R["Calm again:<br>down one level per 30 s"]
+    W1 --> R
+```
+
+### 3. When a link fails
+
+```mermaid
+flowchart LR
+    A["Switch reports<br>a broken link"] --> B["Delete the rules<br>that used it"] --> C["Backup path<br>carries readings"] --> D["Link repaired<br>and stable"] --> E["Back to the<br>main path"]
+```
+
+## Modules
+
+Each module has a page with its theory, a flowchart, the numbers it uses and something to try.
+Start at **[docs/modules](docs/modules/README.md)**.
+
+| | Module | In one sentence |
+| --- | --- | --- |
+| 1 | [Network](docs/modules/01-network.md) | Builds the simulated network and removes it safely |
+| 2 | [Sensors](docs/modules/02-sensors.md) | Send readings and can play 12 scenarios, from normal to broken |
+| 3 | [HEAD](docs/modules/03-head.md) | Checks and judges every reading |
+| 4 | [Hazard zones](docs/modules/04-hazard-zones.md) | Combine sensors, so that one broken probe raises no full alarm |
+| 5 | [Adaptive sampling](docs/modules/05-adaptive-sampling.md) | Lets sensors in trouble report up to 50 times faster |
+| 6 | [Forwarding](docs/modules/06-forwarding.md) | Finds paths, avoids loops and sets priorities |
+| 7 | [Adaptive polling](docs/modules/07-adaptive-polling.md) | Asks the switches more often when it matters |
+| 8 | [Backup path](docs/modules/08-backup-path.md) | Moves readings away from a full or broken link |
+| 9 | [Prediction](docs/modules/09-prediction.md) | Estimates what may become critical next |
+| 10 | [Topology Extender](docs/modules/10-topology-extender.md) | Adds switches and sensors to the running network |
+| 11 | [Dashboard](docs/modules/11-dashboard.md) | Shows all of it without disturbing anything |
 
 ## Setup
 
@@ -110,7 +181,7 @@ Every run prints its seed. Set `SDN_SEED` to that number to repeat the same read
 The controller tests use Ryu's real OpenFlow messages with simulated switches. With a network
 running, `python3 tests/browser/check_dashboard.py` opens every dashboard page in Firefox.
 
-## Layout
+## Project layout
 
 ```
 netpulse/
@@ -124,6 +195,7 @@ netpulse/
   dashboard/      Flask API and web pages
   core/           what several programs share
 config/           one folder per network, and the sensor catalog
+docs/             architecture, and one page per module
 tests/            unit, controller and browser tests
 ```
 
@@ -132,7 +204,7 @@ can be deleted when nothing is running.
 
 ## Limits
 
-- All readings are simulated, and everything runs on one computer. 
+- All readings are simulated, and everything runs on one computer.
 - The dashboard has no login and only listens on `127.0.0.1`. The Topology Extender runs commands as
   root, so do not make the dashboard reachable from other machines.
 - Sensor messages are identified by address and are not encrypted or signed.
