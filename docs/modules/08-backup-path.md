@@ -66,26 +66,28 @@ link cs3 cs5 up
 
 ## Live test results
 
-One sensor was set to critical while other traffic filled part of the main link: about half with 100
-sensors, about a third with 10. Its readings were recorded at the sensor and again at the HEAD. "Old" is
-the earlier priority of 120, below that of sensors in trouble; "new" is 220.
+One sensor was set to critical while other traffic filled part of the main link: 40 to 55 % with 50 and
+100 sensors, about a third with 10. Its readings were recorded at the sensor and again at the HEAD. "Old"
+is the earlier priority of 120, below that of sensors in trouble; "new" is 220.
 
-| | 100 sensors, old | 100 sensors, new | 10 sensors, new |
-| --- | --- | --- | --- |
-| Sensors listed for the backup path | 100 | 100 | 2 |
-| Critical sensor, main link (packets in 5 s) | 400 | **0** | **0** |
-| Critical sensor, backup path (packets in 5 s) | 0 | **364** | **376** |
-| Readings lost (about 5.5 s) | 0 of 438 | 0 of 424 | 0 of 422 |
-| Slowest reading | 82 ms | **0.6 ms** | **0.9 ms** |
+| Network | Priority | Main link, packets in 5 s | Backup path, packets in 5 s | Readings lost | Slowest reading |
+| --- | --- | --- | --- | --- | --- |
+| 100 sensors | old | 400 | 0 | 0 of 438 | 82 ms |
+| 100 sensors | new | **0** | **364** | 0 of 424 | **0.6 ms** |
+| 50 sensors | old | 398 | 0 | 0 of 442 | 87 ms |
+| 50 sensors | new | **0** | **348** | 0 of 423 | **2 ms** |
+| 10 sensors | new | **0** | **376** | 0 of 422 | **0.9 ms** |
+
+*Packets and readings of the critical sensor. Lost and slowest readings were measured over about 5.5 s.*
 
 - The gain is a shorter delay. No reading was lost with the old priority either.
-- After the overload, the 100-sensor network went back to the main link by itself.
-- With 50 sensors, the main link was cut instead: all 50 kept reporting, during the failure and after
-  the repair.
+- After the overload, the networks with 50 and 100 sensors went back to the main link by themselves.
+- With 50 sensors, the main link was also cut: all 50 kept reporting, during the failure and after the
+  repair.
 
-These are single runs on one virtual machine, so the delays are a rough guide. The "100 sensors, new" run
-used the shipped settings. The other two switched to the backup path at 20 % load instead of 45 %, because
-the test machine could not always hold a higher load.
+These are single runs on one virtual machine, so the delays are a rough guide. The "new" runs with 50 and
+100 sensors used the shipped settings. The others switched to the backup path at 20 % load instead of
+45 %, because the test machine could not always hold a higher load.
 
 ## Files
 
