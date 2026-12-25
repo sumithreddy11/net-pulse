@@ -139,7 +139,7 @@ can be deleted when nothing is running.
   root, so do not make the dashboard reachable from other machines.
 - Sensor messages are identified by address and are not encrypted or signed.
 
-## Third-party code
+## Licence
 
-The 3D view uses [three.js](https://threejs.org) r128 (MIT licence), included in
+[MIT](LICENSE). The 3D view uses [three.js](https://threejs.org) r128 (MIT licence), included in
 `netpulse/dashboard/static/js/three.min.js`.
