@@ -1,0 +1,78 @@
+{
+  "_comment": "Moves the listed sensors to the backup path while the primary link is congested or down. Re-read while running; \"enabled\": false switches it off.",
+  "enabled": true,
+  "primary": {
+    "switch": 5,
+    "port": 2,
+    "name": "s3-s5"
+  },
+  "backup_name": "s1-s2-s5",
+  "capacity_mbps": 100.0,
+  "activate_util_pct": 45.0,
+  "activate_hold_s": 6.0,
+  "deactivate_util_pct": 25.0,
+  "release_hold_s": 15.0,
+  "min_active_s": 30.0,
+  "flow_hard_timeout_s": 60,
+  "refresh_s": 20.0,
+  "head_mac": "00:00:00:00:00:0b",
+  "telemetry_udp_port": 5002,
+  "cookie": 47296,
+  "priority": 120,
+  "sensors": [
+    {
+      "sensor": "SENSOR-001",
+      "mac": "00:00:00:00:00:01",
+      "queue": null,
+      "hops": [
+        {
+          "switch": 3,
+          "in_port": 3,
+          "out": 1
+        },
+        {
+          "switch": 1,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2,
+          "in_port": 1,
+          "out": 2
+        },
+        {
+          "switch": 5,
+          "in_port": 1,
+          "out": 9
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-002",
+      "mac": "00:00:00:00:00:02",
+      "queue": null,
+      "hops": [
+        {
+          "switch": 3,
+          "in_port": 4,
+          "out": 1
+        },
+        {
+          "switch": 1,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2,
+          "in_port": 1,
+          "out": 2
+        },
+        {
+          "switch": 5,
+          "in_port": 1,
+          "out": 9
+        }
+      ]
+    }
+  ]
+}

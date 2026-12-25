@@ -1,0 +1,159 @@
+{
+  "_comment": "Hazard zones are example groupings; a sensor may be in several zones.",
+  "poll_seconds": 2.0,
+  "lookback_rows": 20000,
+  "correlation_window_s": 30,
+  "hold_s": 30,
+  "command_ttl_s": 10,
+  "pipeline_stale_s": 15,
+  "watch_multiplier": 2.0,
+  "polling_floor": {
+    "WATCH": 3,
+    "ALERT": 1,
+    "CRITICAL": 1
+  },
+  "silence": {
+    "grace_s": 30,
+    "floor_kbps": 0.01,
+    "exempt": [],
+    "per_sensor_reporting_interval_s": {}
+  },
+  "zones": {
+    "gas_release": {
+      "sensors": [
+        "10.0.0.1",
+        "10.0.0.2",
+        "10.0.0.4",
+        "10.0.0.5",
+        "10.0.0.8"
+      ],
+      "critical_count": 2
+    },
+    "rotating_equipment": {
+      "sensors": [
+        "10.0.0.3",
+        "10.0.0.6",
+        "10.0.0.9",
+        "10.0.0.10"
+      ],
+      "critical_count": 2
+    },
+    "structural_integrity": {
+      "sensors": [
+        "10.0.0.2",
+        "10.0.0.3",
+        "10.0.0.7"
+      ],
+      "critical_count": 2
+    }
+  },
+  "sensor_names": {
+    "10.0.0.1": "h1 gas leak",
+    "10.0.0.2": "h2 pressure",
+    "10.0.0.3": "h3 vibration",
+    "10.0.0.4": "h4 acoustic",
+    "10.0.0.5": "h5 flow",
+    "10.0.0.6": "h6 temperature",
+    "10.0.0.7": "h7 corrosion",
+    "10.0.0.8": "h8 environmental",
+    "10.0.0.9": "h9 equipment status",
+    "10.0.0.10": "h10 power"
+  },
+  "links": [
+    {
+      "label": "s5-s2 uplink",
+      "switch": 5,
+      "port": 1
+    },
+    {
+      "label": "s5-s3 uplink",
+      "switch": 5,
+      "port": 2
+    },
+    {
+      "label": "s3-s1 uplink",
+      "switch": 3,
+      "port": 1
+    },
+    {
+      "label": "s3-s5 direct",
+      "switch": 3,
+      "port": 2
+    },
+    {
+      "label": "s4-s1 uplink",
+      "switch": 4,
+      "port": 1
+    },
+    {
+      "label": "s1-s2 backbone",
+      "switch": 1,
+      "port": 1
+    }
+  ],
+  "predictive": {
+    "window_samples": 12,
+    "watch_drop_ratio": 0.001,
+    "degrading_drop_ratio": 0.005,
+    "watch_util_pct": 50.0,
+    "degrading_util_pct": 70.0,
+    "advisory_cooldown_s": 300
+  },
+  "controlled_recovery": {
+    "enabled": false,
+    "hold_down_s": 5,
+    "stagger_ms": 100
+  },
+  "slo": {
+    "detect_to_command_s": 5.0,
+    "command_to_applied_s": 5.0,
+    "sensor_availability_pct": 99.0,
+    "window_s": 3600,
+    "polling_baseline_s": 1.0
+  },
+  "canonical_network": {
+    "enabled": true,
+    "destination_mac": "00:00:00:00:00:0b",
+    "sensors": {
+      "10.0.0.1": {
+        "switch": 3,
+        "port": 3
+      },
+      "10.0.0.2": {
+        "switch": 3,
+        "port": 4
+      },
+      "10.0.0.3": {
+        "switch": 4,
+        "port": 2
+      },
+      "10.0.0.4": {
+        "switch": 4,
+        "port": 3
+      },
+      "10.0.0.5": {
+        "switch": 5,
+        "port": 3
+      },
+      "10.0.0.6": {
+        "switch": 5,
+        "port": 4
+      },
+      "10.0.0.7": {
+        "switch": 5,
+        "port": 5
+      },
+      "10.0.0.8": {
+        "switch": 5,
+        "port": 6
+      },
+      "10.0.0.9": {
+        "switch": 5,
+        "port": 7
+      },
+      "10.0.0.10": {
+        "status": "NOT_APPLICABLE"
+      }
+    }
+  }
+}

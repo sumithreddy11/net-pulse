@@ -1,0 +1,859 @@
+{
+  "protocol_version": 1,
+  "udp_port": 5002,
+  "offline_after_s": 5,
+  "max_clock_skew_s": 120,
+  "simulation_only": true,
+  "sensors": {
+    "SENSOR-001": {
+      "ip": "10.0.0.1",
+      "parameter": "gas_concentration",
+      "unit": "ppm",
+      "type": "numeric",
+      "baseline": 8.0,
+      "warning_value": 30.0,
+      "critical_value": 50.0,
+      "warning_max": 25.0,
+      "critical_max": 40.0,
+      "plausibility": {
+        "max_rate_per_s": 15.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-002": {
+      "ip": "10.0.0.2",
+      "parameter": "pressure",
+      "unit": "kPa",
+      "type": "numeric",
+      "baseline": 100.0,
+      "warning_value": 125.0,
+      "critical_value": 150.0,
+      "warning_min": 80.0,
+      "warning_max": 120.0,
+      "critical_min": 60.0,
+      "critical_max": 140.0,
+      "plausibility": {
+        "max_rate_per_s": 20.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.4
+      }
+    },
+    "SENSOR-003": {
+      "ip": "10.0.0.3",
+      "parameter": "vibration",
+      "unit": "mm/s",
+      "type": "numeric",
+      "baseline": 2.0,
+      "warning_value": 7.0,
+      "critical_value": 12.0,
+      "warning_max": 6.0,
+      "critical_max": 10.0,
+      "plausibility": {
+        "max_rate_per_s": 4.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.1
+      }
+    },
+    "SENSOR-004": {
+      "ip": "10.0.0.4",
+      "parameter": "acoustic_level",
+      "unit": "dB",
+      "type": "numeric",
+      "baseline": 55.0,
+      "warning_value": 85.0,
+      "critical_value": 100.0,
+      "warning_max": 80.0,
+      "critical_max": 95.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-005": {
+      "ip": "10.0.0.5",
+      "parameter": "flow_rate",
+      "unit": "L/min",
+      "type": "numeric",
+      "baseline": 120.0,
+      "warning_value": 70.0,
+      "critical_value": 45.0,
+      "warning_min": 75.0,
+      "critical_min": 50.0,
+      "plausibility": {
+        "max_rate_per_s": 25.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-006": {
+      "ip": "10.0.0.6",
+      "parameter": "temperature",
+      "unit": "C",
+      "type": "numeric",
+      "baseline": 35.0,
+      "warning_value": 70.0,
+      "critical_value": 90.0,
+      "warning_max": 65.0,
+      "critical_max": 85.0,
+      "plausibility": {
+        "max_rate_per_s": 5.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.2
+      }
+    },
+    "SENSOR-007": {
+      "ip": "10.0.0.7",
+      "parameter": "corrosion_index",
+      "unit": "index",
+      "type": "numeric",
+      "baseline": 0.1,
+      "warning_value": 0.7,
+      "critical_value": 0.95,
+      "warning_max": 0.6,
+      "critical_max": 0.9,
+      "plausibility": {
+        "max_rate_per_s": 0.05,
+        "stuck_window": 6,
+        "stuck_eps": 0.01
+      }
+    },
+    "SENSOR-008": {
+      "ip": "10.0.0.8",
+      "parameter": "relative_humidity",
+      "unit": "%",
+      "type": "numeric",
+      "baseline": 45.0,
+      "warning_value": 80.0,
+      "critical_value": 95.0,
+      "warning_max": 75.0,
+      "critical_max": 90.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-009": {
+      "ip": "10.0.0.9",
+      "parameter": "equipment_state",
+      "unit": "state",
+      "type": "categorical",
+      "baseline": "RUNNING",
+      "warning_value": "DEGRADED",
+      "critical_value": "STOPPED",
+      "allowed_states": [
+        "RUNNING",
+        "DEGRADED",
+        "STOPPED"
+      ],
+      "warning_states": [
+        "DEGRADED"
+      ],
+      "critical_states": [
+        "STOPPED"
+      ],
+      "plausibility": {
+        "chatter_window_s": 5.0,
+        "chatter_max_transitions": 3
+      }
+    },
+    "SENSOR-010": {
+      "ip": "10.0.0.10",
+      "parameter": "power_consumption",
+      "unit": "W",
+      "type": "numeric",
+      "baseline": 450.0,
+      "warning_value": 850.0,
+      "critical_value": 1100.0,
+      "warning_max": 800.0,
+      "critical_max": 1000.0,
+      "plausibility": {
+        "max_rate_per_s": 100.0,
+        "stuck_window": 6,
+        "stuck_eps": 2.0
+      }
+    },
+    "SENSOR-011": {
+      "ip": "10.0.0.21",
+      "parameter": "gas_concentration",
+      "unit": "ppm",
+      "type": "numeric",
+      "baseline": 8.0,
+      "warning_value": 30.0,
+      "critical_value": 50.0,
+      "warning_max": 25.0,
+      "critical_max": 40.0,
+      "plausibility": {
+        "max_rate_per_s": 15.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-012": {
+      "ip": "10.0.0.22",
+      "parameter": "pressure",
+      "unit": "kPa",
+      "type": "numeric",
+      "baseline": 100.0,
+      "warning_value": 125.0,
+      "critical_value": 150.0,
+      "warning_min": 80.0,
+      "warning_max": 120.0,
+      "critical_min": 60.0,
+      "critical_max": 140.0,
+      "plausibility": {
+        "max_rate_per_s": 20.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.4
+      }
+    },
+    "SENSOR-013": {
+      "ip": "10.0.0.23",
+      "parameter": "vibration",
+      "unit": "mm/s",
+      "type": "numeric",
+      "baseline": 2.0,
+      "warning_value": 7.0,
+      "critical_value": 12.0,
+      "warning_max": 6.0,
+      "critical_max": 10.0,
+      "plausibility": {
+        "max_rate_per_s": 4.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.1
+      }
+    },
+    "SENSOR-014": {
+      "ip": "10.0.0.24",
+      "parameter": "acoustic_level",
+      "unit": "dB",
+      "type": "numeric",
+      "baseline": 55.0,
+      "warning_value": 85.0,
+      "critical_value": 100.0,
+      "warning_max": 80.0,
+      "critical_max": 95.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-015": {
+      "ip": "10.0.0.25",
+      "parameter": "flow_rate",
+      "unit": "L/min",
+      "type": "numeric",
+      "baseline": 120.0,
+      "warning_value": 70.0,
+      "critical_value": 45.0,
+      "warning_min": 75.0,
+      "critical_min": 50.0,
+      "plausibility": {
+        "max_rate_per_s": 25.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-016": {
+      "ip": "10.0.0.26",
+      "parameter": "temperature",
+      "unit": "C",
+      "type": "numeric",
+      "baseline": 35.0,
+      "warning_value": 70.0,
+      "critical_value": 90.0,
+      "warning_max": 65.0,
+      "critical_max": 85.0,
+      "plausibility": {
+        "max_rate_per_s": 5.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.2
+      }
+    },
+    "SENSOR-017": {
+      "ip": "10.0.0.27",
+      "parameter": "corrosion_index",
+      "unit": "index",
+      "type": "numeric",
+      "baseline": 0.1,
+      "warning_value": 0.7,
+      "critical_value": 0.95,
+      "warning_max": 0.6,
+      "critical_max": 0.9,
+      "plausibility": {
+        "max_rate_per_s": 0.05,
+        "stuck_window": 6,
+        "stuck_eps": 0.01
+      }
+    },
+    "SENSOR-018": {
+      "ip": "10.0.0.28",
+      "parameter": "relative_humidity",
+      "unit": "%",
+      "type": "numeric",
+      "baseline": 45.0,
+      "warning_value": 80.0,
+      "critical_value": 95.0,
+      "warning_max": 75.0,
+      "critical_max": 90.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-019": {
+      "ip": "10.0.0.29",
+      "parameter": "equipment_state",
+      "unit": "state",
+      "type": "categorical",
+      "baseline": "RUNNING",
+      "warning_value": "DEGRADED",
+      "critical_value": "STOPPED",
+      "allowed_states": [
+        "RUNNING",
+        "DEGRADED",
+        "STOPPED"
+      ],
+      "warning_states": [
+        "DEGRADED"
+      ],
+      "critical_states": [
+        "STOPPED"
+      ],
+      "plausibility": {
+        "chatter_window_s": 5.0,
+        "chatter_max_transitions": 3
+      }
+    },
+    "SENSOR-020": {
+      "ip": "10.0.0.30",
+      "parameter": "power_consumption",
+      "unit": "W",
+      "type": "numeric",
+      "baseline": 450.0,
+      "warning_value": 850.0,
+      "critical_value": 1100.0,
+      "warning_max": 800.0,
+      "critical_max": 1000.0,
+      "plausibility": {
+        "max_rate_per_s": 100.0,
+        "stuck_window": 6,
+        "stuck_eps": 2.0
+      }
+    },
+    "SENSOR-021": {
+      "ip": "10.0.0.31",
+      "parameter": "gas_concentration",
+      "unit": "ppm",
+      "type": "numeric",
+      "baseline": 8.0,
+      "warning_value": 30.0,
+      "critical_value": 50.0,
+      "warning_max": 25.0,
+      "critical_max": 40.0,
+      "plausibility": {
+        "max_rate_per_s": 15.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-022": {
+      "ip": "10.0.0.32",
+      "parameter": "pressure",
+      "unit": "kPa",
+      "type": "numeric",
+      "baseline": 100.0,
+      "warning_value": 125.0,
+      "critical_value": 150.0,
+      "warning_min": 80.0,
+      "warning_max": 120.0,
+      "critical_min": 60.0,
+      "critical_max": 140.0,
+      "plausibility": {
+        "max_rate_per_s": 20.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.4
+      }
+    },
+    "SENSOR-023": {
+      "ip": "10.0.0.33",
+      "parameter": "vibration",
+      "unit": "mm/s",
+      "type": "numeric",
+      "baseline": 2.0,
+      "warning_value": 7.0,
+      "critical_value": 12.0,
+      "warning_max": 6.0,
+      "critical_max": 10.0,
+      "plausibility": {
+        "max_rate_per_s": 4.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.1
+      }
+    },
+    "SENSOR-024": {
+      "ip": "10.0.0.34",
+      "parameter": "acoustic_level",
+      "unit": "dB",
+      "type": "numeric",
+      "baseline": 55.0,
+      "warning_value": 85.0,
+      "critical_value": 100.0,
+      "warning_max": 80.0,
+      "critical_max": 95.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-025": {
+      "ip": "10.0.0.35",
+      "parameter": "flow_rate",
+      "unit": "L/min",
+      "type": "numeric",
+      "baseline": 120.0,
+      "warning_value": 70.0,
+      "critical_value": 45.0,
+      "warning_min": 75.0,
+      "critical_min": 50.0,
+      "plausibility": {
+        "max_rate_per_s": 25.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-026": {
+      "ip": "10.0.0.36",
+      "parameter": "temperature",
+      "unit": "C",
+      "type": "numeric",
+      "baseline": 35.0,
+      "warning_value": 70.0,
+      "critical_value": 90.0,
+      "warning_max": 65.0,
+      "critical_max": 85.0,
+      "plausibility": {
+        "max_rate_per_s": 5.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.2
+      }
+    },
+    "SENSOR-027": {
+      "ip": "10.0.0.37",
+      "parameter": "corrosion_index",
+      "unit": "index",
+      "type": "numeric",
+      "baseline": 0.1,
+      "warning_value": 0.7,
+      "critical_value": 0.95,
+      "warning_max": 0.6,
+      "critical_max": 0.9,
+      "plausibility": {
+        "max_rate_per_s": 0.05,
+        "stuck_window": 6,
+        "stuck_eps": 0.01
+      }
+    },
+    "SENSOR-028": {
+      "ip": "10.0.0.38",
+      "parameter": "relative_humidity",
+      "unit": "%",
+      "type": "numeric",
+      "baseline": 45.0,
+      "warning_value": 80.0,
+      "critical_value": 95.0,
+      "warning_max": 75.0,
+      "critical_max": 90.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-029": {
+      "ip": "10.0.0.39",
+      "parameter": "equipment_state",
+      "unit": "state",
+      "type": "categorical",
+      "baseline": "RUNNING",
+      "warning_value": "DEGRADED",
+      "critical_value": "STOPPED",
+      "allowed_states": [
+        "RUNNING",
+        "DEGRADED",
+        "STOPPED"
+      ],
+      "warning_states": [
+        "DEGRADED"
+      ],
+      "critical_states": [
+        "STOPPED"
+      ],
+      "plausibility": {
+        "chatter_window_s": 5.0,
+        "chatter_max_transitions": 3
+      }
+    },
+    "SENSOR-030": {
+      "ip": "10.0.0.40",
+      "parameter": "power_consumption",
+      "unit": "W",
+      "type": "numeric",
+      "baseline": 450.0,
+      "warning_value": 850.0,
+      "critical_value": 1100.0,
+      "warning_max": 800.0,
+      "critical_max": 1000.0,
+      "plausibility": {
+        "max_rate_per_s": 100.0,
+        "stuck_window": 6,
+        "stuck_eps": 2.0
+      }
+    },
+    "SENSOR-031": {
+      "ip": "10.0.0.41",
+      "parameter": "gas_concentration",
+      "unit": "ppm",
+      "type": "numeric",
+      "baseline": 8.0,
+      "warning_value": 30.0,
+      "critical_value": 50.0,
+      "warning_max": 25.0,
+      "critical_max": 40.0,
+      "plausibility": {
+        "max_rate_per_s": 15.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-032": {
+      "ip": "10.0.0.42",
+      "parameter": "pressure",
+      "unit": "kPa",
+      "type": "numeric",
+      "baseline": 100.0,
+      "warning_value": 125.0,
+      "critical_value": 150.0,
+      "warning_min": 80.0,
+      "warning_max": 120.0,
+      "critical_min": 60.0,
+      "critical_max": 140.0,
+      "plausibility": {
+        "max_rate_per_s": 20.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.4
+      }
+    },
+    "SENSOR-033": {
+      "ip": "10.0.0.43",
+      "parameter": "vibration",
+      "unit": "mm/s",
+      "type": "numeric",
+      "baseline": 2.0,
+      "warning_value": 7.0,
+      "critical_value": 12.0,
+      "warning_max": 6.0,
+      "critical_max": 10.0,
+      "plausibility": {
+        "max_rate_per_s": 4.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.1
+      }
+    },
+    "SENSOR-034": {
+      "ip": "10.0.0.44",
+      "parameter": "acoustic_level",
+      "unit": "dB",
+      "type": "numeric",
+      "baseline": 55.0,
+      "warning_value": 85.0,
+      "critical_value": 100.0,
+      "warning_max": 80.0,
+      "critical_max": 95.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-035": {
+      "ip": "10.0.0.45",
+      "parameter": "flow_rate",
+      "unit": "L/min",
+      "type": "numeric",
+      "baseline": 120.0,
+      "warning_value": 70.0,
+      "critical_value": 45.0,
+      "warning_min": 75.0,
+      "critical_min": 50.0,
+      "plausibility": {
+        "max_rate_per_s": 25.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-036": {
+      "ip": "10.0.0.46",
+      "parameter": "temperature",
+      "unit": "C",
+      "type": "numeric",
+      "baseline": 35.0,
+      "warning_value": 70.0,
+      "critical_value": 90.0,
+      "warning_max": 65.0,
+      "critical_max": 85.0,
+      "plausibility": {
+        "max_rate_per_s": 5.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.2
+      }
+    },
+    "SENSOR-037": {
+      "ip": "10.0.0.47",
+      "parameter": "corrosion_index",
+      "unit": "index",
+      "type": "numeric",
+      "baseline": 0.1,
+      "warning_value": 0.7,
+      "critical_value": 0.95,
+      "warning_max": 0.6,
+      "critical_max": 0.9,
+      "plausibility": {
+        "max_rate_per_s": 0.05,
+        "stuck_window": 6,
+        "stuck_eps": 0.01
+      }
+    },
+    "SENSOR-038": {
+      "ip": "10.0.0.48",
+      "parameter": "relative_humidity",
+      "unit": "%",
+      "type": "numeric",
+      "baseline": 45.0,
+      "warning_value": 80.0,
+      "critical_value": 95.0,
+      "warning_max": 75.0,
+      "critical_max": 90.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-039": {
+      "ip": "10.0.0.49",
+      "parameter": "equipment_state",
+      "unit": "state",
+      "type": "categorical",
+      "baseline": "RUNNING",
+      "warning_value": "DEGRADED",
+      "critical_value": "STOPPED",
+      "allowed_states": [
+        "RUNNING",
+        "DEGRADED",
+        "STOPPED"
+      ],
+      "warning_states": [
+        "DEGRADED"
+      ],
+      "critical_states": [
+        "STOPPED"
+      ],
+      "plausibility": {
+        "chatter_window_s": 5.0,
+        "chatter_max_transitions": 3
+      }
+    },
+    "SENSOR-040": {
+      "ip": "10.0.0.50",
+      "parameter": "power_consumption",
+      "unit": "W",
+      "type": "numeric",
+      "baseline": 450.0,
+      "warning_value": 850.0,
+      "critical_value": 1100.0,
+      "warning_max": 800.0,
+      "critical_max": 1000.0,
+      "plausibility": {
+        "max_rate_per_s": 100.0,
+        "stuck_window": 6,
+        "stuck_eps": 2.0
+      }
+    },
+    "SENSOR-041": {
+      "ip": "10.0.0.51",
+      "parameter": "gas_concentration",
+      "unit": "ppm",
+      "type": "numeric",
+      "baseline": 8.0,
+      "warning_value": 30.0,
+      "critical_value": 50.0,
+      "warning_max": 25.0,
+      "critical_max": 40.0,
+      "plausibility": {
+        "max_rate_per_s": 15.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-042": {
+      "ip": "10.0.0.52",
+      "parameter": "pressure",
+      "unit": "kPa",
+      "type": "numeric",
+      "baseline": 100.0,
+      "warning_value": 125.0,
+      "critical_value": 150.0,
+      "warning_min": 80.0,
+      "warning_max": 120.0,
+      "critical_min": 60.0,
+      "critical_max": 140.0,
+      "plausibility": {
+        "max_rate_per_s": 20.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.4
+      }
+    },
+    "SENSOR-043": {
+      "ip": "10.0.0.53",
+      "parameter": "vibration",
+      "unit": "mm/s",
+      "type": "numeric",
+      "baseline": 2.0,
+      "warning_value": 7.0,
+      "critical_value": 12.0,
+      "warning_max": 6.0,
+      "critical_max": 10.0,
+      "plausibility": {
+        "max_rate_per_s": 4.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.1
+      }
+    },
+    "SENSOR-044": {
+      "ip": "10.0.0.54",
+      "parameter": "acoustic_level",
+      "unit": "dB",
+      "type": "numeric",
+      "baseline": 55.0,
+      "warning_value": 85.0,
+      "critical_value": 100.0,
+      "warning_max": 80.0,
+      "critical_max": 95.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-045": {
+      "ip": "10.0.0.55",
+      "parameter": "flow_rate",
+      "unit": "L/min",
+      "type": "numeric",
+      "baseline": 120.0,
+      "warning_value": 70.0,
+      "critical_value": 45.0,
+      "warning_min": 75.0,
+      "critical_min": 50.0,
+      "plausibility": {
+        "max_rate_per_s": 25.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.5
+      }
+    },
+    "SENSOR-046": {
+      "ip": "10.0.0.56",
+      "parameter": "temperature",
+      "unit": "C",
+      "type": "numeric",
+      "baseline": 35.0,
+      "warning_value": 70.0,
+      "critical_value": 90.0,
+      "warning_max": 65.0,
+      "critical_max": 85.0,
+      "plausibility": {
+        "max_rate_per_s": 5.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.2
+      }
+    },
+    "SENSOR-047": {
+      "ip": "10.0.0.57",
+      "parameter": "corrosion_index",
+      "unit": "index",
+      "type": "numeric",
+      "baseline": 0.1,
+      "warning_value": 0.7,
+      "critical_value": 0.95,
+      "warning_max": 0.6,
+      "critical_max": 0.9,
+      "plausibility": {
+        "max_rate_per_s": 0.05,
+        "stuck_window": 6,
+        "stuck_eps": 0.01
+      }
+    },
+    "SENSOR-048": {
+      "ip": "10.0.0.58",
+      "parameter": "relative_humidity",
+      "unit": "%",
+      "type": "numeric",
+      "baseline": 45.0,
+      "warning_value": 80.0,
+      "critical_value": 95.0,
+      "warning_max": 75.0,
+      "critical_max": 90.0,
+      "plausibility": {
+        "max_rate_per_s": 10.0,
+        "stuck_window": 6,
+        "stuck_eps": 0.3
+      }
+    },
+    "SENSOR-049": {
+      "ip": "10.0.0.59",
+      "parameter": "equipment_state",
+      "unit": "state",
+      "type": "categorical",
+      "baseline": "RUNNING",
+      "warning_value": "DEGRADED",
+      "critical_value": "STOPPED",
+      "allowed_states": [
+        "RUNNING",
+        "DEGRADED",
+        "STOPPED"
+      ],
+      "warning_states": [
+        "DEGRADED"
+      ],
+      "critical_states": [
+        "STOPPED"
+      ],
+      "plausibility": {
+        "chatter_window_s": 5.0,
+        "chatter_max_transitions": 3
+      }
+    },
+    "SENSOR-050": {
+      "ip": "10.0.0.60",
+      "parameter": "power_consumption",
+      "unit": "W",
+      "type": "numeric",
+      "baseline": 450.0,
+      "warning_value": 850.0,
+      "critical_value": 1100.0,
+      "warning_max": 800.0,
+      "critical_max": 1000.0,
+      "plausibility": {
+        "max_rate_per_s": 100.0,
+        "stuck_window": 6,
+        "stuck_eps": 2.0
+      }
+    }
+  }
+}

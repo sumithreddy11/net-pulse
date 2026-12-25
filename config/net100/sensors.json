@@ -1,0 +1,926 @@
+{
+  "sensors": {
+    "10.0.0.1": {
+      "host": "s100h1",
+      "sensor_id": "SENSOR-001",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.2": {
+      "host": "s100h2",
+      "sensor_id": "SENSOR-002",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.3": {
+      "host": "s100h3",
+      "sensor_id": "SENSOR-003",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.4": {
+      "host": "s100h4",
+      "sensor_id": "SENSOR-004",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.5": {
+      "host": "s100h5",
+      "sensor_id": "SENSOR-005",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.6": {
+      "host": "s100h6",
+      "sensor_id": "SENSOR-006",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.7": {
+      "host": "s100h7",
+      "sensor_id": "SENSOR-007",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.8": {
+      "host": "s100h8",
+      "sensor_id": "SENSOR-008",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.9": {
+      "host": "s100h9",
+      "sensor_id": "SENSOR-009",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.10": {
+      "host": "s100h10",
+      "sensor_id": "SENSOR-010",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    },
+    "10.0.0.21": {
+      "host": "s100h11",
+      "sensor_id": "SENSOR-011",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.22": {
+      "host": "s100h12",
+      "sensor_id": "SENSOR-012",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.23": {
+      "host": "s100h13",
+      "sensor_id": "SENSOR-013",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.24": {
+      "host": "s100h14",
+      "sensor_id": "SENSOR-014",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.25": {
+      "host": "s100h15",
+      "sensor_id": "SENSOR-015",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.26": {
+      "host": "s100h16",
+      "sensor_id": "SENSOR-016",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.27": {
+      "host": "s100h17",
+      "sensor_id": "SENSOR-017",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.28": {
+      "host": "s100h18",
+      "sensor_id": "SENSOR-018",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.29": {
+      "host": "s100h19",
+      "sensor_id": "SENSOR-019",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.30": {
+      "host": "s100h20",
+      "sensor_id": "SENSOR-020",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    },
+    "10.0.0.32": {
+      "host": "s100h21",
+      "sensor_id": "SENSOR-021",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.33": {
+      "host": "s100h22",
+      "sensor_id": "SENSOR-022",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.34": {
+      "host": "s100h23",
+      "sensor_id": "SENSOR-023",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.35": {
+      "host": "s100h24",
+      "sensor_id": "SENSOR-024",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.36": {
+      "host": "s100h25",
+      "sensor_id": "SENSOR-025",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.37": {
+      "host": "s100h26",
+      "sensor_id": "SENSOR-026",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.38": {
+      "host": "s100h27",
+      "sensor_id": "SENSOR-027",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.39": {
+      "host": "s100h28",
+      "sensor_id": "SENSOR-028",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.40": {
+      "host": "s100h29",
+      "sensor_id": "SENSOR-029",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.41": {
+      "host": "s100h30",
+      "sensor_id": "SENSOR-030",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    },
+    "10.0.0.42": {
+      "host": "s100h31",
+      "sensor_id": "SENSOR-031",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.43": {
+      "host": "s100h32",
+      "sensor_id": "SENSOR-032",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.44": {
+      "host": "s100h33",
+      "sensor_id": "SENSOR-033",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.45": {
+      "host": "s100h34",
+      "sensor_id": "SENSOR-034",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.46": {
+      "host": "s100h35",
+      "sensor_id": "SENSOR-035",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.47": {
+      "host": "s100h36",
+      "sensor_id": "SENSOR-036",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.48": {
+      "host": "s100h37",
+      "sensor_id": "SENSOR-037",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.49": {
+      "host": "s100h38",
+      "sensor_id": "SENSOR-038",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.50": {
+      "host": "s100h39",
+      "sensor_id": "SENSOR-039",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.51": {
+      "host": "s100h40",
+      "sensor_id": "SENSOR-040",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    },
+    "10.0.0.52": {
+      "host": "s100h41",
+      "sensor_id": "SENSOR-041",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.53": {
+      "host": "s100h42",
+      "sensor_id": "SENSOR-042",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.54": {
+      "host": "s100h43",
+      "sensor_id": "SENSOR-043",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.55": {
+      "host": "s100h44",
+      "sensor_id": "SENSOR-044",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.56": {
+      "host": "s100h45",
+      "sensor_id": "SENSOR-045",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.57": {
+      "host": "s100h46",
+      "sensor_id": "SENSOR-046",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.58": {
+      "host": "s100h47",
+      "sensor_id": "SENSOR-047",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.59": {
+      "host": "s100h48",
+      "sensor_id": "SENSOR-048",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.60": {
+      "host": "s100h49",
+      "sensor_id": "SENSOR-049",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.61": {
+      "host": "s100h50",
+      "sensor_id": "SENSOR-050",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    },
+    "10.0.0.62": {
+      "host": "s100h51",
+      "sensor_id": "SENSOR-051",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.63": {
+      "host": "s100h52",
+      "sensor_id": "SENSOR-052",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.64": {
+      "host": "s100h53",
+      "sensor_id": "SENSOR-053",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.65": {
+      "host": "s100h54",
+      "sensor_id": "SENSOR-054",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.66": {
+      "host": "s100h55",
+      "sensor_id": "SENSOR-055",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.67": {
+      "host": "s100h56",
+      "sensor_id": "SENSOR-056",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.68": {
+      "host": "s100h57",
+      "sensor_id": "SENSOR-057",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.69": {
+      "host": "s100h58",
+      "sensor_id": "SENSOR-058",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.70": {
+      "host": "s100h59",
+      "sensor_id": "SENSOR-059",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.71": {
+      "host": "s100h60",
+      "sensor_id": "SENSOR-060",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    },
+    "10.0.0.72": {
+      "host": "s100h61",
+      "sensor_id": "SENSOR-061",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.73": {
+      "host": "s100h62",
+      "sensor_id": "SENSOR-062",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.74": {
+      "host": "s100h63",
+      "sensor_id": "SENSOR-063",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.75": {
+      "host": "s100h64",
+      "sensor_id": "SENSOR-064",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.76": {
+      "host": "s100h65",
+      "sensor_id": "SENSOR-065",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.77": {
+      "host": "s100h66",
+      "sensor_id": "SENSOR-066",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.78": {
+      "host": "s100h67",
+      "sensor_id": "SENSOR-067",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.79": {
+      "host": "s100h68",
+      "sensor_id": "SENSOR-068",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.80": {
+      "host": "s100h69",
+      "sensor_id": "SENSOR-069",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.81": {
+      "host": "s100h70",
+      "sensor_id": "SENSOR-070",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    },
+    "10.0.0.82": {
+      "host": "s100h71",
+      "sensor_id": "SENSOR-071",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.83": {
+      "host": "s100h72",
+      "sensor_id": "SENSOR-072",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.84": {
+      "host": "s100h73",
+      "sensor_id": "SENSOR-073",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.85": {
+      "host": "s100h74",
+      "sensor_id": "SENSOR-074",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.86": {
+      "host": "s100h75",
+      "sensor_id": "SENSOR-075",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.87": {
+      "host": "s100h76",
+      "sensor_id": "SENSOR-076",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.88": {
+      "host": "s100h77",
+      "sensor_id": "SENSOR-077",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.89": {
+      "host": "s100h78",
+      "sensor_id": "SENSOR-078",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.90": {
+      "host": "s100h79",
+      "sensor_id": "SENSOR-079",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.91": {
+      "host": "s100h80",
+      "sensor_id": "SENSOR-080",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    },
+    "10.0.0.92": {
+      "host": "s100h81",
+      "sensor_id": "SENSOR-081",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.93": {
+      "host": "s100h82",
+      "sensor_id": "SENSOR-082",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.94": {
+      "host": "s100h83",
+      "sensor_id": "SENSOR-083",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.95": {
+      "host": "s100h84",
+      "sensor_id": "SENSOR-084",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.96": {
+      "host": "s100h85",
+      "sensor_id": "SENSOR-085",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.97": {
+      "host": "s100h86",
+      "sensor_id": "SENSOR-086",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.98": {
+      "host": "s100h87",
+      "sensor_id": "SENSOR-087",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.99": {
+      "host": "s100h88",
+      "sensor_id": "SENSOR-088",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.100": {
+      "host": "s100h89",
+      "sensor_id": "SENSOR-089",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.101": {
+      "host": "s100h90",
+      "sensor_id": "SENSOR-090",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    },
+    "10.0.0.102": {
+      "host": "s100h91",
+      "sensor_id": "SENSOR-091",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas leak sensor"
+    },
+    "10.0.0.103": {
+      "host": "s100h92",
+      "sensor_id": "SENSOR-092",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure sensor"
+    },
+    "10.0.0.104": {
+      "host": "s100h93",
+      "sensor_id": "SENSOR-093",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Vibration sensor"
+    },
+    "10.0.0.105": {
+      "host": "s100h94",
+      "sensor_id": "SENSOR-094",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic sensor"
+    },
+    "10.0.0.106": {
+      "host": "s100h95",
+      "sensor_id": "SENSOR-095",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Flow sensor"
+    },
+    "10.0.0.107": {
+      "host": "s100h96",
+      "sensor_id": "SENSOR-096",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Temperature sensor"
+    },
+    "10.0.0.108": {
+      "host": "s100h97",
+      "sensor_id": "SENSOR-097",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Corrosion sensor"
+    },
+    "10.0.0.109": {
+      "host": "s100h98",
+      "sensor_id": "SENSOR-098",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental sensor"
+    },
+    "10.0.0.110": {
+      "host": "s100h99",
+      "sensor_id": "SENSOR-099",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Equipment status sensor"
+    },
+    "10.0.0.111": {
+      "host": "s100h100",
+      "sensor_id": "SENSOR-100",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power sensor"
+    }
+  },
+  "classes": {
+    "SAFETY": {
+      "priority": 7,
+      "slice": "CRITICAL"
+    },
+    "CONTROL": {
+      "priority": 6,
+      "slice": "CRITICAL"
+    },
+    "CONDITION": {
+      "priority": 5,
+      "slice": "HIGH"
+    },
+    "PROCESS": {
+      "priority": 3,
+      "slice": "STANDARD"
+    },
+    "ROUTINE": {
+      "priority": 1,
+      "slice": "ROUTINE"
+    }
+  }
+}

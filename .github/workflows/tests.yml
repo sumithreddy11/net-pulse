@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python for the controller
+        id: controller
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: Install Ryu
+        run: |
+          "${{ steps.controller.outputs.python-path }}" -m venv ~/ryu-env
+          ~/ryu-env/bin/pip install "setuptools<58" wheel
+          ~/ryu-env/bin/pip install --no-build-isolation -r requirements-controller.txt
+      - name: Python for everything else
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -r requirements.txt
+      - run: ./run_tests.sh

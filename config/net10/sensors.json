@@ -1,0 +1,116 @@
+{
+  "sensors": {
+    "10.0.0.1": {
+      "host": "h1",
+      "sensor_id": "SENSOR-001",
+      "sensor_type": "gas_leak",
+      "class": "SAFETY",
+      "priority": 7,
+      "normal_rate_kbps": 20,
+      "description": "Gas and leak detection sensor"
+    },
+    "10.0.0.2": {
+      "host": "h2",
+      "sensor_id": "SENSOR-002",
+      "sensor_type": "pressure",
+      "class": "CONTROL",
+      "priority": 6,
+      "normal_rate_kbps": 100,
+      "description": "Pressure monitoring and control sensor"
+    },
+    "10.0.0.3": {
+      "host": "h3",
+      "sensor_id": "SENSOR-003",
+      "sensor_type": "vibration",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Equipment vibration monitoring sensor"
+    },
+    "10.0.0.4": {
+      "host": "h4",
+      "sensor_id": "SENSOR-004",
+      "sensor_type": "acoustic",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 1000,
+      "description": "Acoustic equipment monitoring sensor"
+    },
+    "10.0.0.5": {
+      "host": "h5",
+      "sensor_id": "SENSOR-005",
+      "sensor_type": "flow",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 200,
+      "description": "Process flow monitoring sensor"
+    },
+    "10.0.0.6": {
+      "host": "h6",
+      "sensor_id": "SENSOR-006",
+      "sensor_type": "temperature",
+      "class": "PROCESS",
+      "priority": 3,
+      "normal_rate_kbps": 100,
+      "description": "Process temperature monitoring sensor"
+    },
+    "10.0.0.7": {
+      "host": "h7",
+      "sensor_id": "SENSOR-007",
+      "sensor_type": "corrosion",
+      "class": "CONDITION",
+      "priority": 5,
+      "normal_rate_kbps": 500,
+      "description": "Structural and pipeline corrosion monitoring sensor"
+    },
+    "10.0.0.8": {
+      "host": "h8",
+      "sensor_id": "SENSOR-008",
+      "sensor_type": "environmental",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Environmental monitoring sensor"
+    },
+    "10.0.0.9": {
+      "host": "h9",
+      "sensor_id": "SENSOR-009",
+      "sensor_type": "equipment_status",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Routine equipment status sensor"
+    },
+    "10.0.0.10": {
+      "host": "h10",
+      "sensor_id": "SENSOR-010",
+      "sensor_type": "power",
+      "class": "ROUTINE",
+      "priority": 1,
+      "normal_rate_kbps": 20,
+      "description": "Power and utility monitoring sensor"
+    }
+  },
+  "classes": {
+    "SAFETY": {
+      "priority": 7,
+      "slice": "CRITICAL"
+    },
+    "CONTROL": {
+      "priority": 6,
+      "slice": "CRITICAL"
+    },
+    "CONDITION": {
+      "priority": 5,
+      "slice": "HIGH"
+    },
+    "PROCESS": {
+      "priority": 3,
+      "slice": "STANDARD"
+    },
+    "ROUTINE": {
+      "priority": 1,
+      "slice": "ROUTINE"
+    }
+  }
+}

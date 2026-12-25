@@ -1,0 +1,5 @@
+# The Ryu controller, in its own Python 3.9 environment (see README).
+ryu==4.34
+eventlet==0.30.2
+dnspython==1.16.0
+psutil==7.2.2

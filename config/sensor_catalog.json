@@ -1,0 +1,387 @@
+{
+  "gas": {
+    "sensor_class": "SAFETY_CRITICAL",
+    "bandwidth_kbps": 5,
+    "channel": {
+      "parameter": "gas_concentration",
+      "unit": "ppm",
+      "type": "numeric",
+      "baseline": 8.0,
+      "warning_max": 25.0,
+      "critical_max": 40.0
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 15.0,
+      "stuck_window_s": 30,
+      "stuck_epsilon": 0.05
+    },
+    "known_issues": [
+      {
+        "issue": "Probe membrane fouling/blockage",
+        "symptom": "flatlined or slow-drifting reading",
+        "technique": "stuck-value plausibility check; scheduled physical cleaning"
+      },
+      {
+        "issue": "Catalytic sensor poisoning (silicones, sulfur)",
+        "symptom": "gradual sensitivity loss, reads low during a real release",
+        "technique": "periodic bump-test against a known concentration; calibration drift tracking"
+      },
+      {
+        "issue": "EMI/wiring fault near switchgear",
+        "symptom": "sudden implausible jump then recovery",
+        "technique": "rate-of-change plausibility check; recurrence tracking to flag EMI vs one-off"
+      },
+      {
+        "issue": "Unauthorized/rogue replacement sensor",
+        "symptom": "unregistered source IP or identity mismatch",
+        "technique": "check the register of authorized devices; repeated attempts are reported as a security event"
+      }
+    ]
+  },
+  "pressure": {
+    "sensor_class": "HIGH",
+    "bandwidth_kbps": 5,
+    "channel": {
+      "parameter": "pressure",
+      "unit": "kPa",
+      "type": "numeric",
+      "baseline": 100.0,
+      "warning_max": 140.0,
+      "critical_max": 180.0
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 135.765,
+      "stuck_window_s": 30,
+      "stuck_epsilon": 0.5
+    },
+    "known_issues": [
+      {
+        "issue": "Impulse line blockage/freezing",
+        "symptom": "flatlined reading despite known process changes",
+        "technique": "stuck-value plausibility check; scheduled line blow-down"
+      },
+      {
+        "issue": "Diaphragm rupture",
+        "symptom": "sudden pegged reading at full-scale or zero",
+        "technique": "rate-of-change check catches the step; cross-check against a redundant channel if dual-wired"
+      },
+      {
+        "issue": "Shared supply/wiring fault across co-located sensors",
+        "symptom": "multiple sensors on the same loop fail together",
+        "technique": "compare the paired probes; if both fail together, check the shared power supply and wiring"
+      }
+    ]
+  },
+  "vibration": {
+    "sensor_class": "HIGH",
+    "bandwidth_kbps": 8,
+    "channel": {
+      "parameter": "vibration_rms",
+      "unit": "mm/s",
+      "type": "numeric",
+      "baseline": 2.0,
+      "warning_max": 7.1,
+      "critical_max": 11.0
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 5.431,
+      "stuck_window_s": 20,
+      "stuck_epsilon": 0.02
+    },
+    "known_issues": [
+      {
+        "issue": "Mounting bolt loosened",
+        "symptom": "gradually rising baseline, not a step change",
+        "technique": "calibration-drift suspicion once ruled out as a real bearing fault"
+      },
+      {
+        "issue": "Cable chafing against rotating part",
+        "symptom": "intermittent chatter between normal and spike readings",
+        "technique": "chatter plausibility check"
+      },
+      {
+        "issue": "Bearing wear (real fault, not sensor fault)",
+        "symptom": "sustained rise with no plausibility fault flagged",
+        "technique": "the ABSENCE of a fault flag plus a sustained WARNING/CRITICAL trend is itself the signal -- real-world distinction this catalog entry exists to document"
+      },
+      {
+        "issue": "Accelerometer/transducer connection fault or mount seizure",
+        "symptom": "flatlined reading despite known machine operation",
+        "technique": "stuck-value plausibility check; verify mount and cabling"
+      }
+    ]
+  },
+  "temperature": {
+    "sensor_class": "NORMAL",
+    "bandwidth_kbps": 3,
+    "channel": {
+      "parameter": "temperature",
+      "unit": "C",
+      "type": "numeric",
+      "baseline": 35.0,
+      "warning_max": 60.0,
+      "critical_max": 85.0
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 27.153,
+      "stuck_window_s": 60,
+      "stuck_epsilon": 0.1
+    },
+    "known_issues": [
+      {
+        "issue": "Thermocouple junction corrosion",
+        "symptom": "reads increasingly inaccurate, not necessarily stuck",
+        "technique": "calibration-drift suspicion; scheduled reference-junction check"
+      },
+      {
+        "issue": "Probe not actually in thermal contact (installation fault)",
+        "symptom": "reads near-ambient regardless of real process temperature",
+        "technique": "cross-check against a second, independently-mounted probe where dual-wired"
+      },
+      {
+        "issue": "Thermocouple/RTD open circuit or junction failure",
+        "symptom": "flatlined reading at a fixed value",
+        "technique": "stuck-value plausibility check; continuity test on the probe lead"
+      }
+    ]
+  },
+  "humidity": {
+    "sensor_class": "NORMAL",
+    "bandwidth_kbps": 3,
+    "channel": {
+      "parameter": "relative_humidity",
+      "unit": "%",
+      "type": "numeric",
+      "baseline": 45.0,
+      "warning_max": 75.0,
+      "critical_max": 90.0
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 27.153,
+      "stuck_window_s": 60,
+      "stuck_epsilon": 0.1
+    },
+    "known_issues": [
+      {
+        "issue": "Condensation on capacitive element",
+        "symptom": "pegged near 100% regardless of real conditions",
+        "technique": "stuck-value check at the high end; scheduled desiccant/heater maintenance"
+      }
+    ]
+  },
+  "flow": {
+    "sensor_class": "HIGH",
+    "bandwidth_kbps": 6,
+    "channel": {
+      "parameter": "flow_rate",
+      "unit": "L/min",
+      "type": "numeric",
+      "baseline": 50.0,
+      "warning_max": 80.0,
+      "critical_max": 100.0
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 135.765,
+      "stuck_window_s": 30,
+      "stuck_epsilon": 0.5
+    },
+    "known_issues": [
+      {
+        "issue": "Turbine/paddle wheel fouling",
+        "symptom": "reads low and increasingly sluggish to respond",
+        "technique": "calibration-drift suspicion; scheduled cleaning"
+      },
+      {
+        "issue": "Entrained air/cavitation",
+        "symptom": "rapid implausible fluctuation",
+        "technique": "chatter/rate-of-change plausibility check"
+      },
+      {
+        "issue": "Flow meter paddle/turbine jam or blockage",
+        "symptom": "flatlined reading despite known flow changes",
+        "technique": "stuck-value plausibility check; inspect for debris/blockage"
+      }
+    ]
+  },
+  "corrosion": {
+    "sensor_class": "NORMAL",
+    "bandwidth_kbps": 2,
+    "channel": {
+      "parameter": "corrosion_index",
+      "unit": "index",
+      "type": "numeric",
+      "baseline": 0.1,
+      "warning_max": 0.5,
+      "critical_max": 0.8
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 2.715,
+      "stuck_window_s": 120,
+      "stuck_epsilon": 0.01
+    },
+    "known_issues": [
+      {
+        "issue": "Probe itself corroding (end of service life)",
+        "symptom": "accelerating reading with no corresponding process change",
+        "technique": "calibration-drift suspicion; scheduled probe replacement interval"
+      },
+      {
+        "issue": "Probe electrode fouling or passivation",
+        "symptom": "flatlined reading over an extended period",
+        "technique": "stuck-value plausibility check; scheduled probe cleaning/replacement"
+      }
+    ]
+  },
+  "acoustic": {
+    "sensor_class": "NORMAL",
+    "bandwidth_kbps": 10,
+    "channel": {
+      "parameter": "acoustic_db",
+      "unit": "dB",
+      "type": "numeric",
+      "baseline": 60.0,
+      "warning_max": 85.0,
+      "critical_max": 100.0
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 30.0,
+      "stuck_window_s": 20,
+      "stuck_epsilon": 0.1
+    },
+    "known_issues": [
+      {
+        "issue": "Microphone diaphragm degradation",
+        "symptom": "progressively lower readings for the same known sound source",
+        "technique": "calibration-drift suspicion"
+      },
+      {
+        "issue": "Ambient noise contamination (new equipment nearby)",
+        "symptom": "sustained WARNING with no fault flag",
+        "technique": "not a sensor fault -- a real root-cause outside the sensor; document and re-baseline"
+      },
+      {
+        "issue": "Microphone/transducer diaphragm failure or blockage",
+        "symptom": "flatlined reading despite known ambient changes",
+        "technique": "stuck-value plausibility check; physical inspection of the transducer"
+      }
+    ]
+  },
+  "power": {
+    "sensor_class": "HIGH",
+    "bandwidth_kbps": 4,
+    "channel": {
+      "parameter": "power_draw",
+      "unit": "kW",
+      "type": "numeric",
+      "baseline": 10.0,
+      "warning_max": 18.0,
+      "critical_max": 25.0
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 27.153,
+      "stuck_window_s": 30,
+      "stuck_epsilon": 0.1
+    },
+    "known_issues": [
+      {
+        "issue": "CT (current transformer) clamp slipped",
+        "symptom": "sudden drop to near-zero despite equipment running",
+        "technique": "rate-of-change plausibility check catches the step; physical inspection"
+      },
+      {
+        "issue": "CT/voltage tap disconnection or meter lockup",
+        "symptom": "flatlined reading despite known load changes",
+        "technique": "stuck-value plausibility check; verify CT/voltage tap connections"
+      }
+    ]
+  },
+  "equipment_state": {
+    "sensor_class": "NORMAL",
+    "bandwidth_kbps": 1,
+    "channel": {
+      "parameter": "equipment_state",
+      "unit": "state",
+      "type": "categorical",
+      "normal_values": [
+        "RUNNING",
+        "IDLE"
+      ],
+      "critical_values": [
+        "FAULT",
+        "STOPPED"
+      ]
+    },
+    "plausibility": {
+      "chatter_window_s": 30,
+      "chatter_max_transitions": 5
+    },
+    "known_issues": [
+      {
+        "issue": "Limit switch contact wear",
+        "symptom": "rapid flapping between states with no real equipment change",
+        "technique": "chatter plausibility check; CONTACT_WEAR_SUSPECTED root cause"
+      }
+    ]
+  },
+  "water_quality": {
+    "sensor_class": "SAFETY_CRITICAL",
+    "bandwidth_kbps": 4,
+    "channel": {
+      "parameter": "ph_level",
+      "unit": "pH",
+      "type": "numeric",
+      "baseline": 7.0,
+      "warning_max": 8.5,
+      "critical_max": 9.5
+    },
+    "plausibility": {
+      "max_rate_of_change_per_s": 6.0,
+      "stuck_window_s": 30,
+      "stuck_epsilon": 0.02
+    },
+    "known_issues": [
+      {
+        "issue": "Electrode fouling/coating",
+        "symptom": "flatlined or slow-drifting reading",
+        "technique": "stuck-value plausibility check; scheduled electrode cleaning"
+      },
+      {
+        "issue": "Reference junction drift (aging electrode)",
+        "symptom": "gradual calibration offset, reads consistently high or low",
+        "technique": "periodic buffer-solution calibration check; CALIBRATION_DRIFT_SUSPECTED root cause"
+      },
+      {
+        "issue": "Wiring/shared power fault causing spurious spikes",
+        "symptom": "sudden implausible jump then recovery",
+        "technique": "rate-of-change plausibility check; SHARED_SUPPLY_OR_WIRING_FAULT root cause"
+      }
+    ]
+  },
+  "occupancy": {
+    "sensor_class": "SAFETY_CRITICAL",
+    "bandwidth_kbps": 1,
+    "channel": {
+      "parameter": "zone_occupancy",
+      "unit": "state",
+      "type": "categorical",
+      "normal_values": [
+        "CLEAR",
+        "OCCUPIED"
+      ],
+      "critical_values": [
+        "RESTRICTED_BREACH"
+      ]
+    },
+    "plausibility": {
+      "chatter_window_s": 30,
+      "chatter_max_transitions": 5
+    },
+    "known_issues": [
+      {
+        "issue": "PIR/beam sensor contact wear or misalignment",
+        "symptom": "rapid flapping between states with no real occupancy change",
+        "technique": "chatter plausibility check; CONTACT_WEAR_SUSPECTED root cause"
+      }
+    ]
+  }
+}

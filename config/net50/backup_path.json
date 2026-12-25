@@ -1,0 +1,1127 @@
+{
+  "_comment": "Moves the listed sensors to the backup path while the primary link is congested or down. Re-read while running; \"enabled\": false switches it off.",
+  "capacity_mbps": 100.0,
+  "activate_util_pct": 45.0,
+  "activate_hold_s": 6.0,
+  "deactivate_util_pct": 25.0,
+  "release_hold_s": 15.0,
+  "min_active_s": 30.0,
+  "flow_hard_timeout_s": 60,
+  "refresh_s": 20.0,
+  "cookie": 47296,
+  "priority": 120,
+  "enabled": true,
+  "primary": {
+    "switch": 2001,
+    "ports": [
+      4,
+      5
+    ],
+    "name": "core-access direct"
+  },
+  "backup_name": "access-distribution-core",
+  "head_mac": "00:00:00:00:50:61",
+  "telemetry_udp_port": 5002,
+  "sensors": [
+    {
+      "sensor": "SENSOR-001",
+      "mac": "00:00:00:00:00:01",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-002",
+      "mac": "00:00:00:00:00:02",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 3,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-003",
+      "mac": "00:00:00:00:00:03",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 4,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-004",
+      "mac": "00:00:00:00:00:04",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 5,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-005",
+      "mac": "00:00:00:00:00:05",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 6,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-006",
+      "mac": "00:00:00:00:00:06",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 7,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-007",
+      "mac": "00:00:00:00:00:07",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 8,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-008",
+      "mac": "00:00:00:00:00:08",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 9,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-009",
+      "mac": "00:00:00:00:00:09",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 10,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-010",
+      "mac": "00:00:00:00:00:0a",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 11,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-011",
+      "mac": "00:00:00:00:00:0b",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 12,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-012",
+      "mac": "00:00:00:00:00:0c",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 13,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-013",
+      "mac": "00:00:00:00:00:0d",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 14,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-014",
+      "mac": "00:00:00:00:00:0e",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 15,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-015",
+      "mac": "00:00:00:00:00:0f",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 16,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-016",
+      "mac": "00:00:00:00:00:10",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 17,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-017",
+      "mac": "00:00:00:00:00:11",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 18,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-018",
+      "mac": "00:00:00:00:00:12",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 19,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-019",
+      "mac": "00:00:00:00:00:13",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 20,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-020",
+      "mac": "00:00:00:00:00:14",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 21,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-021",
+      "mac": "00:00:00:00:00:15",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 22,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-022",
+      "mac": "00:00:00:00:00:16",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 23,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-023",
+      "mac": "00:00:00:00:00:17",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 24,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-024",
+      "mac": "00:00:00:00:00:18",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 25,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-025",
+      "mac": "00:00:00:00:00:19",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2003,
+          "in_port": 26,
+          "out": 1
+        },
+        {
+          "switch": 2002,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 1,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-026",
+      "mac": "00:00:00:00:00:1a",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-027",
+      "mac": "00:00:00:00:00:1b",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 3,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-028",
+      "mac": "00:00:00:00:00:1c",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 4,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-029",
+      "mac": "00:00:00:00:00:1d",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 5,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-030",
+      "mac": "00:00:00:00:00:1e",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 6,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-031",
+      "mac": "00:00:00:00:00:1f",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 7,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-032",
+      "mac": "00:00:00:00:00:20",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 8,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-033",
+      "mac": "00:00:00:00:00:21",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 9,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-034",
+      "mac": "00:00:00:00:00:22",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 10,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-035",
+      "mac": "00:00:00:00:00:23",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 11,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-036",
+      "mac": "00:00:00:00:00:24",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 12,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-037",
+      "mac": "00:00:00:00:00:25",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 13,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-038",
+      "mac": "00:00:00:00:00:26",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 14,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-039",
+      "mac": "00:00:00:00:00:27",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 15,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-040",
+      "mac": "00:00:00:00:00:28",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 16,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-041",
+      "mac": "00:00:00:00:00:29",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 17,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-042",
+      "mac": "00:00:00:00:00:2a",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 18,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-043",
+      "mac": "00:00:00:00:00:2b",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 19,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-044",
+      "mac": "00:00:00:00:00:2c",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 20,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-045",
+      "mac": "00:00:00:00:00:2d",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 21,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-046",
+      "mac": "00:00:00:00:00:2e",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 22,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-047",
+      "mac": "00:00:00:00:00:2f",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 23,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-048",
+      "mac": "00:00:00:00:00:30",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 24,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-049",
+      "mac": "00:00:00:00:00:31",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 25,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    },
+    {
+      "sensor": "SENSOR-050",
+      "mac": "00:00:00:00:00:32",
+      "queue": 0,
+      "hops": [
+        {
+          "switch": 2005,
+          "in_port": 26,
+          "out": 1
+        },
+        {
+          "switch": 2004,
+          "in_port": 2,
+          "out": 1
+        },
+        {
+          "switch": 2001,
+          "in_port": 2,
+          "out": 3
+        }
+      ]
+    }
+  ]
+}

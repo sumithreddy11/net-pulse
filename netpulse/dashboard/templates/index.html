@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NET PULSE</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/three.min.js" defer></script>
+  <script src="/static/js/main.js" type="module"></script>
+</head>
+<body>
+<nav>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M7 9L16 5L25 11L23 23L11 27L5 18ZM7 9L16 16L25 11M16 16L23 23M16 16L11 27"/>
+      <circle cx="16" cy="16" r="3" fill="currentColor"/>
+    </svg>
+    <span>NET PULSE</span>
+  </div>
+  <h2>Network</h2>
+  <a href="#overview" title="Overview"><i>◈</i><span>Overview</span></a>
+  <a href="#topology" title="Topology"><i>⬡</i><span>Topology</span></a>
+  <a href="#traffic" title="Traffic"><i>∿</i><span>Traffic</span></a>
+  <a href="#flows" title="Flow rules"><i>☰</i><span>Flow rules</span></a>
+  <a href="#switches" title="Switches and ports"><i>▤</i><span>Switches and ports</span></a>
+  <h2>Decisions</h2>
+  <a href="#adaptive" title="Adaptive polling"><i>◔</i><span>Adaptive polling</span></a>
+  <a href="#zones" title="Hazard zones"><i>◎</i><span>Hazard zones</span></a>
+  <a href="#incidents" title="Incidents"><i>⚠</i><span>Incidents</span></a>
+  <a href="#sensors" title="Sensors"><i>⚒</i><span>Sensors</span></a>
+  <h2>Operation</h2>
+  <a href="#controller" title="Controller"><i>⚙</i><span>Controller</span></a>
+  <a href="#logs" title="Logs"><i>≣</i><span>Logs</span></a>
+  <a href="#extender" title="Topology extender"><i>＋</i><span>Topology extender</span></a>
+</nav>
+
+<div class="content">
+<header>
+  <button class="button" id="menu" title="Narrow or wide menu">☰</button>
+  <h1 id="title">Overview</h1>
+  <span class="push tag" id="network-name"></span>
+  <span class="tag" id="network-state">CONNECTING</span>
+  <span class="note" id="updated"></span>
+  <button class="button" id="refresh">Refresh</button>
+</header>
+
+<main>
+<section id="page-overview">
+  <div class="cards" id="overview-cards"></div>
+  <div class="grid">
+    <div class="card"><h3>Throughput since the page was opened</h3><canvas id="overview-chart"></canvas></div>
+    <div class="card"><h3>State</h3><div id="overview-health"></div></div>
+    <div class="card">
+      <h3>Recent events <span id="event-count"></span></h3>
+      <div class="toolbar">
+        <select id="event-type" aria-label="Event type"></select>
+        <select id="event-switch" aria-label="Switch"></select>
+        <input id="event-search" placeholder="Sensor, IP or MAC" aria-label="Search events">
+      </div>
+      <div id="event-list"></div>
+    </div>
+    <div class="card"><h3>Sensors sending more than usual</h3><div id="anomaly-list"></div></div>
+  </div>
+</section>
+
+<section id="page-topology" hidden>
+  <div class="toolbar">
+    <span class="muted" id="topology-size"></span>
+    <button class="button push" id="view-route">Show backup path</button>
+    <button class="button" id="view-in" title="Zoom in">＋</button>
+    <button class="button" id="view-out" title="Zoom out">－</button>
+    <button class="button" id="view-reset">Reset view</button>
+  </div>
+  <canvas id="topology-view"></canvas>
+  <div class="notice" id="topology-fallback" hidden>
+    The 3D view needs WebGL, which this browser does not provide. The page
+    “Switches and ports” shows the same data as a table.
+  </div>
+  <div class="legend note">
+    <span style="--color: var(--accent)">active switch, or link above 50 kbps</span>
+    <span style="--color: #3a3a3a">silent switch or quiet link</span>
+    <span style="--color: var(--ok)">host</span>
+    <span style="--color: var(--warn)">link without current data</span>
+    <span style="--color: #a277ff">backup path</span>
+  </div>
+  <div class="card" id="topology-path"></div>
+  <p class="note">Drag to turn, scroll to zoom, Shift and drag to move, click for details.</p>
+</section>
+
+<section id="page-traffic" hidden>
+  <div class="cards" id="traffic-cards"></div>
+  <div class="grid">
+    <div class="card"><h3>Total</h3><canvas id="traffic-total"></canvas></div>
+    <div class="card">
+      <h3>Received (blue) and sent (purple)</h3><canvas id="traffic-directions"></canvas>
+    </div>
+    <div class="card"><h3>Switches</h3><div id="traffic-switches"></div></div>
+    <div class="card"><h3>Busiest ports</h3><div id="traffic-ports"></div></div>
+  </div>
+  <p class="note">All ports are added up, so traffic crossing several switches counts several times.</p>
+</section>
+
+<section id="page-flows" hidden>
+  <div class="card">
+    <div class="toolbar">
+      <input id="flow-search" placeholder="MAC address or port" aria-label="Search flow rules">
+      <select id="flow-switch" aria-label="Switch"></select>
+      <select id="flow-priority" aria-label="Priority">
+        <option value="">All priorities</option>
+        <option value="sensor">Normal (100 to 199)</option>
+        <option value="escalated">Raised (200 and above)</option>
+      </select>
+      <span class="muted push" id="flow-count"></span>
+    </div>
+    <div class="table"><table id="flow-table"></table></div>
+    <div class="toolbar">
+      <button class="button" id="flow-previous">Previous</button>
+      <span id="flow-page"></span>
+      <button class="button" id="flow-next">Next</button>
+    </div>
+  </div>
+</section>
+
+<section id="page-switches" hidden>
+  <div class="cards" id="switch-cards"></div>
+  <div class="card">
+    <h3 id="switch-title"></h3>
+    <div class="table"><table id="switch-table"></table></div>
+  </div>
+</section>
+
+<section id="page-adaptive" hidden>
+  <p class="intro">The busier the monitored link, the more often the controller asks the switches for statistics.</p>
+  <div class="cards" id="adaptive-cards"></div>
+  <div class="grid">
+    <div class="card">
+      <h3>Load of the monitored link</h3>
+      <div class="meter"><i id="load-bar"></i></div>
+      <p class="note" id="load-text"></p>
+    </div>
+    <div class="card">
+      <h3>Interval chosen (blue) and in effect (purple)</h3><canvas id="adaptive-chart"></canvas>
+    </div>
+    <div class="card"><h3>Backup path</h3><div id="backup-status"></div></div>
+  </div>
+</section>
+
+<section id="page-zones" hidden>
+  <p class="intro">Sensors that guard the same hazard form a zone. A zone at risk makes the controller
+    poll faster and gives its sensors priority.</p>
+  <div class="notice" id="zone-notice"></div>
+  <div class="grid three">
+    <div class="card"><h3>Zones</h3><div id="zone-list"></div></div>
+    <div class="card"><h3>Command to the controller</h3><div id="zone-command"></div></div>
+    <div class="card"><h3>HEAD scheduler</h3><div id="zone-scheduler"></div></div>
+  </div>
+  <div class="card"><h3>Sensors</h3><div class="table"><table id="zone-table"></table></div></div>
+  <div class="card"><h3>Decisions and their reasons</h3><div class="scroll" id="zone-decisions"></div></div>
+</section>
+
+<section id="page-incidents" hidden>
+  <div class="banner" id="incident-banner"></div>
+  <div class="cards" id="incident-cards"></div>
+  <div class="card">
+    <h3>Active incidents</h3>
+    <div class="toolbar">
+      <input id="incident-search" placeholder="Name" aria-label="Search incidents">
+      <select id="incident-category" aria-label="Category"></select>
+    </div>
+    <div class="table"><table id="incident-table"></table></div>
+  </div>
+  <div class="card">
+    <h3>All state changes, newest first</h3>
+    <div class="toolbar">
+      <select id="history-category" aria-label="Category"></select>
+      <select id="history-severity" aria-label="Severity"></select>
+    </div>
+    <div class="table"><table id="history-table"></table></div>
+  </div>
+</section>
+
+<section id="page-sensors" hidden>
+  <div class="notice" id="sensor-notice"></div>
+  <div class="explorer">
+    <div class="card">
+      <div class="toolbar" id="sensor-counts"></div>
+      <div class="toolbar">
+        <input id="sensor-search" placeholder="Name, type or host" aria-label="Search sensors">
+        <select id="sensor-state" aria-label="State">
+          <option value="">All states</option>
+          <option value="bad">Critical</option>
+          <option value="warn">Warning</option>
+          <option value="ok">Normal</option>
+          <option value="off">Offline</option>
+        </select>
+        <select id="sensor-type" aria-label="Type"></select>
+        <select id="sensor-zone" aria-label="Zone"></select>
+      </div>
+      <div id="sensor-list"></div>
+    </div>
+    <div class="card" id="sensor-empty"><span class="muted">Choose a sensor to see its details.</span></div>
+    <div id="sensor-details" hidden>
+      <div><h2 id="sensor-title"></h2><p class="muted" id="sensor-subtitle"></p></div>
+      <div class="card"><h3>Stored readings</h3><canvas id="sensor-chart"></canvas></div>
+      <div class="grid">
+        <div class="card"><h3>Reading</h3><div id="sensor-reading"></div></div>
+        <div class="card"><h3>Diagnosis</h3><div id="sensor-diagnosis"></div></div>
+        <div class="card"><h3>Trend and prediction</h3><div id="sensor-trend"></div></div>
+        <div class="card"><h3>Sampling</h3><div id="sensor-sampling"></div></div>
+        <div class="card"><h3>Hazard zones</h3><div id="sensor-zones"></div></div>
+        <div class="card"><h3>Changes</h3><div id="sensor-events"></div></div>
+      </div>
+      <p class="note">Predictions come from a small model trained on simulated data. They are shown as
+        advice and never change a decision.</p>
+    </div>
+  </div>
+</section>
+
+<section id="page-controller" hidden>
+  <div class="cards" id="controller-cards"></div>
+  <div class="note" id="controller-note"></div>
+  <div class="grid">
+    <div class="card"><h3>CPU</h3><canvas id="controller-cpu"></canvas></div>
+    <div class="card"><h3>Memory</h3><canvas id="controller-memory"></canvas></div>
+    <div class="card"><h3>Rules sent per second</h3><canvas id="controller-flowmods"></canvas></div>
+  </div>
+</section>
+
+<section id="page-logs" hidden>
+  <div class="card">
+    <div class="toolbar">
+      <input id="log-search" placeholder="Text" aria-label="Search text">
+      <input id="log-entity" placeholder="Sensor or switch" aria-label="Sensor or switch">
+      <select id="log-severity" aria-label="Severity">
+        <option value="">All severities</option>
+        <option>CRITICAL</option><option>ERROR</option><option>WARNING</option><option>INFO</option>
+      </select>
+      <select id="log-component" aria-label="Program"></select>
+      <select id="log-age" aria-label="Age">
+        <option value="all">Any time</option>
+        <option value="LIVE">Last 5 minutes</option>
+        <option value="HISTORICAL">Older</option>
+        <option value="UNDATED">Undated</option>
+      </select>
+      <select id="log-size" aria-label="Entries per page">
+        <option>25</option><option selected>50</option><option>100</option>
+      </select>
+      <label><input type="checkbox" id="log-auto" checked> Update automatically</label>
+      <button class="button push" id="log-download">Download CSV</button>
+    </div>
+    <p class="note" id="log-summary">Loading…</p>
+    <div class="table"><table id="log-table"></table></div>
+    <div class="toolbar">
+      <button class="button" id="log-previous">Previous</button>
+      <span id="log-page"></span>
+      <button class="button" id="log-next">Next</button>
+    </div>
+  </div>
+</section>
+
+<section id="page-extender" hidden>
+  <p class="intro">Adds switches and sensors to the running network. New sensors go to the switches with the
+    least traffic. Stopping the network removes them again.</p>
+  <div class="notice" id="extender-unsupported" hidden>Only the 10-sensor network can be extended.</div>
+  <div id="extender-form">
+    <div class="card">
+      <div class="toolbar">
+        <label>New switches <input id="extender-switches" type="number" min="0" max="10" value="0"></label>
+      </div>
+      <h3>New sensors</h3>
+      <div id="extender-groups"></div>
+      <div class="toolbar">
+        <button class="button" id="extender-add">Add another type</button>
+        <button class="button" id="extender-preview">Preview</button>
+        <button class="button" id="extender-apply" disabled>Apply to the running network</button>
+        <span id="extender-state"></span>
+      </div>
+      <div id="extender-result"></div>
+    </div>
+  </div>
+  <div id="extender-plan" hidden>
+    <div class="grid">
+      <div class="card"><h3>Placement</h3><div class="table"><table id="extender-placements"></table></div></div>
+      <div class="card"><h3>Effect</h3><div id="extender-load"></div></div>
+    </div>
+    <div class="card" style="margin-top: 14px">
+      <h3>Commands that will be run</h3><pre id="extender-commands"></pre>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+
+<aside id="drawer">
+  <button class="button" id="drawer-close" title="Close">✕</button>
+  <div id="drawer-body"></div>
+</aside>
+<div id="toasts" role="status"></div>
+</body>
+</html>

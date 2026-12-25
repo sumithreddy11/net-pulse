@@ -1,0 +1,18 @@
+{
+  "_comment": "Ports whose load sets the polling rate; thresholds are percent of link capacity.",
+  "link_capacity_mbps": 100.0,
+  "low_threshold": 20.0,
+  "high_threshold": 70.0,
+  "switch": 5,
+  "ports": [
+    1,
+    2
+  ],
+  "hysteresis_pct": 3.0,
+  "min_dwell_seconds": 10.0,
+  "intervals": {
+    "LOW": 5,
+    "MEDIUM": 3,
+    "HIGH": 1
+  }
+}
